@@ -322,6 +322,21 @@
         </div>
       </article>
 
+      <article class="project-card" data-project="esb" data-cat="hardware" tabindex="0"
+               onclick="openProject('esb')" onkeydown="cardKey(event,'esb')">
+        <div class="card-thumb">
+          <span class="tick tl"></span><span class="tick br"></span>
+          <span class="thumb-badge"></span>
+          <img src="images/esb_dome_front.jpg" alt="LED hair irradiation device dome with cooling ducts thumbnail">
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-date">September 2026 - December 2026</span><span class="card-cat">Hardware</span></div>
+          <h3>LED Hair Irradiation Device &amp; Cooling System</h3>
+          <p class="card-brief">Mechanical engineering consultant with Engineering Solutions at Berkeley: an LED hair irradiation device with a 341-jet impingement cooling dome, sized with a MATLAB optimizer over 33,390 designs and validated in Ansys Fluent CFD.</p>
+          <span class="card-cta">View Project <span class="arw">→</span></span>
+        </div>
+      </article>
+
       <article class="project-card" data-project="fsae" data-cat="hardware" tabindex="0"
                onclick="openProject('fsae')" onkeydown="cardKey(event,'fsae')">
         <div class="card-thumb">
@@ -333,21 +348,6 @@
           <div class="card-meta"><span class="card-date">January 2026 - Present</span><span class="card-cat">Hardware</span></div>
           <h3>Formula SAE Accumulator Attic Electrical Architecture</h3>
           <p class="card-brief">High-voltage battery enclosure and custom busbar power distribution for a Formula SAE electric race car, designed, thermally validated, and instrumented for testing.</p>
-          <span class="card-cta">View Project <span class="arw">→</span></span>
-        </div>
-      </article>
-
-      <article class="project-card" data-project="esb" data-cat="hardware" tabindex="0"
-               onclick="openProject('esb')" onkeydown="cardKey(event,'esb')">
-        <div class="card-thumb">
-          <span class="tick tl"></span><span class="tick br"></span>
-          <span class="thumb-badge"></span>
-          <img src="images/esb_dome_front.jpg" alt="LED hair lightening device dome with cooling ducts thumbnail">
-        </div>
-        <div class="card-body">
-          <div class="card-meta"><span class="card-date">September 2026 - December 2026</span><span class="card-cat">Hardware</span></div>
-          <h3>LED Hair Lightening Device &amp; Cooling System</h3>
-          <p class="card-brief">Mechanical engineering consultant with Engineering Solutions at Berkeley: a salon LED device with a 341-jet impingement cooling dome, sized with a MATLAB optimizer over 33,390 designs and validated in Ansys Fluent CFD.</p>
           <span class="card-cta">View Project <span class="arw">→</span></span>
         </div>
       </article>
@@ -463,7 +463,7 @@
 
   <!-- ---- DETAIL VIEWS ---- -->
 
-  <!-- DETAIL: ESB Client Engagement - LED Hair Lightening Device -->
+  <!-- DETAIL: ESB Client Engagement - LED Hair Irradiation Device -->
   <div class="detail-view" id="detail-esb">
     <button class="back-btn" onclick="closeProject()" aria-label="Close project">or press esc <span class="x">✕</span></button>
     <div class="dossier">
@@ -473,12 +473,12 @@
         <div class="lead-eyebrow">Project File // ESB-01 · Engineering Solutions at Berkeley · Client Engagement</div>
         <div class="lead-grid">
           <div>
-            <h2 class="lead-title">LED Hair Lightening Device &amp; Jet-Impingement Cooling</h2>
+            <h2 class="lead-title">LED Hair Irradiation Device &amp; Jet-Impingement Cooling</h2>
             <p class="lead-sub">
               <strong>Engineering Solutions at Berkeley (ESB)</strong> is a student-run hardware engineering consulting club at UC Berkeley that partners with companies to take on real engineering projects, from early concepts through working prototypes.
             </p>
             <p class="lead-sub" style="margin-top:1rem;">
-              As a <strong>mechanical engineering consultant</strong> with ESB, I worked with an early-stage hardware startup on a salon device that uses LED light to lighten the outer layer of a client's hair. The final proof of concept is a <strong>double-walled dome</strong> lined with LED panels, a <strong>rear panel</strong> for longer hair, and <strong>ear cups</strong> that center the dome on the head, all carried by a <strong>gas-spring arm on a rolling floor stand</strong> so no weight rests on the client. The LEDs put roughly <strong>110 W</strong> of heat into the hair, so a big part of the work was the <strong>hair cooling system</strong>: a fan box that pushes air through five ducts into the dome, where <strong>341 jets</strong> blow fresh room air straight down onto the hair. We sized it with a MATLAB optimizer, checked it with two ANSYS Fluent CFD studies, and delivered a working prototype at the client handoff.
+              As a <strong>mechanical engineering consultant</strong> with ESB, I worked with an early-stage hardware startup on a device that uses LED panels to irradiate the outer layer of a user's hair. The final proof of concept is a <strong>double-walled dome</strong> lined with LED panels, a <strong>rear panel</strong> for longer hair, and <strong>ear cups</strong> that center the dome on the head, all carried by a <strong>gas-spring arm on a rolling floor stand</strong> so no weight rests on the client. The LEDs put roughly <strong>110 W</strong> of heat into the hair, so a big part of the work was the <strong>hair cooling system</strong>: a fan box that pushes air through five ducts into the dome, where <strong>341 jets</strong> blow fresh room air straight down onto the hair. We sized it with a MATLAB optimizer, checked it with two ANSYS Fluent CFD studies, and delivered a working prototype at the client handoff.
             </p>
             <div class="spec-strip">
               <div class="spec"><span>Role</span><b>ME Consultant</b></div>
@@ -508,7 +508,7 @@
           </div>
         </div>
         <p>
-          After a product pivot agreed with the client, the goal became lighting the outer "canopy" of the hair evenly as it naturally falls, from the roots to tips up to <strong>20 inches</strong> long. All of the hair has to be exposed at once without readjusting the system, and the device has to <strong>tolerate moderate head movement</strong>, stay easy for a stylist to set up, and <strong>never use the client's head, neck, or shoulders to carry load</strong>.
+          After a product pivot agreed with the client, the goal became irradiating the outer "canopy" of the hair evenly as it naturally falls, from the roots to tips up to <strong>20 inches</strong> long. All of the hair has to be exposed at once without readjusting the system, and the device has to <strong>tolerate moderate head movement</strong>, stay easy for a stylist to set up, and <strong>never use the client's head, neck, or shoulders to carry load</strong>.
         </p>
         <p>
           Heat was the hardest constraint. Earlier testing had shown the hair needs <strong>active cooling</strong>, and the LED panels need their own cooling too. Robotics and other high-cost systems were out of scope, so every solution had to be mechanical, printable, or bought off the shelf.
