@@ -200,6 +200,8 @@
     .shot .tick { display: none; }
     .shot img { display: block; width: 100%; height: 320px; object-fit: contain; padding: 0.8rem; position: relative; z-index: 2; }
     .lead-media .shot img { height: auto; max-height: 520px; }
+    .shot video { display: block; width: 100%; height: 520px; object-fit: contain; background: #000; position: relative; z-index: 2; }
+    @media (max-width: 860px) { .shot video { height: 420px; } }
     .project-images.stack, .project-images.feature, .project-images.pcb, .project-images.eq { grid-template-columns: 1fr; }
     .project-images.stack img, .project-images.pcb img { height: auto; max-height: 560px; }
     .project-images.feature img { height: auto; max-height: 620px; }
@@ -335,39 +337,17 @@
         </div>
       </article>
 
-      <article class="project-card" data-project="esb" data-cat="hardware" data-badge="Under NDA" tabindex="0"
+      <article class="project-card" data-project="esb" data-cat="hardware" tabindex="0"
                onclick="openProject('esb')" onkeydown="cardKey(event,'esb')">
         <div class="card-thumb">
           <span class="tick tl"></span><span class="tick br"></span>
           <span class="thumb-badge"></span>
-          <svg class="nda-art" viewBox="0 0 320 200" role="img" aria-label="Abstract illustration of an adjustable LED panel stand; project details under NDA">
-            <defs>
-              <pattern id="grid-esb-card" width="16" height="16" patternUnits="userSpaceOnUse">
-                <path d="M16 0H0V16" fill="none" stroke="rgba(214,228,246,0.06)" stroke-width="1"/>
-              </pattern>
-            </defs>
-            <rect width="320" height="200" fill="url(#grid-esb-card)"/>
-            <g fill="none" stroke="#3fa9ff" stroke-width="3" stroke-linecap="round">
-              <path d="M70 168 L70 150"/>
-              <path d="M70 150 L128 92"/>
-              <path d="M128 92 L196 108"/>
-              <path d="M196 108 L238 66"/>
-            </g>
-            <rect x="46" y="166" width="48" height="8" rx="2" fill="#3fa9ff" opacity="0.5"/>
-            <g fill="#07090f" stroke="#3fa9ff" stroke-width="2.5">
-              <circle cx="70" cy="150" r="7"/>
-              <circle cx="128" cy="92" r="7"/>
-              <circle cx="196" cy="108" r="7"/>
-            </g>
-            <rect x="226" y="44" width="46" height="22" rx="4" transform="rotate(45 249 55)" fill="rgba(63,169,255,0.18)" stroke="#3fa9ff" stroke-width="2"/>
-            <path d="M128 92 m-18 0 a18 18 0 0 1 9 -15.6" fill="none" stroke="#8b97a8" stroke-width="1.2" stroke-dasharray="3 3"/>
-            <path d="M196 108 m14 6 a15 15 0 0 0 4 -16" fill="none" stroke="#8b97a8" stroke-width="1.2" stroke-dasharray="3 3"/>
-          </svg>
+          <img src="images/esb_dome_front.jpg" alt="LED hair lightening device dome with cooling ducts thumbnail">
         </div>
         <div class="card-body">
-          <div class="card-meta"><span class="card-date">September 2026 - Present</span><span class="card-cat">Hardware</span></div>
-          <h3>LED Hair Irradiating Device</h3>
-          <p class="card-brief">Mechanical engineering consultant with Engineering Solutions at Berkeley: designing magnetic-clamping LED panel enclosures with ducted airflow and a headphone-style head interface, and integrating counterbalanced arms on a gimbaled floor stand.</p>
+          <div class="card-meta"><span class="card-date">September 2026 - December 2026</span><span class="card-cat">Hardware</span></div>
+          <h3>LED Hair Lightening Device &amp; Cooling System</h3>
+          <p class="card-brief">Mechanical engineering consultant with Engineering Solutions at Berkeley: a salon LED device with a 341-jet impingement cooling dome, sized with a MATLAB optimizer over 33,390 designs and validated in Ansys Fluent CFD.</p>
           <span class="card-cta">View Project <span class="arw">→</span></span>
         </div>
       </article>
@@ -483,7 +463,7 @@
 
   <!-- ---- DETAIL VIEWS ---- -->
 
-  <!-- DETAIL: ESB Client Engagement (under NDA) -->
+  <!-- DETAIL: ESB Client Engagement - LED Hair Lightening Device -->
   <div class="detail-view" id="detail-esb">
     <button class="back-btn" onclick="closeProject()" aria-label="Close project">or press esc <span class="x">✕</span></button>
     <div class="dossier">
@@ -493,49 +473,26 @@
         <div class="lead-eyebrow">Project File // ESB-01 · Engineering Solutions at Berkeley · Client Engagement</div>
         <div class="lead-grid">
           <div>
-            <h2 class="lead-title">Adjustable LED Panel Stand</h2>
+            <h2 class="lead-title">LED Hair Lightening Device &amp; Jet-Impingement Cooling</h2>
             <p class="lead-sub">
               <strong>Engineering Solutions at Berkeley (ESB)</strong> is a student-run hardware engineering consulting club at UC Berkeley that partners with companies to take on real engineering projects, from early concepts through working prototypes.
             </p>
             <p class="lead-sub" style="margin-top:1rem;">
-              As a <strong>mechanical engineering consultant</strong> with ESB, I'm working with an early-stage hardware startup on an adjustable LED panel stand. A floor stand carries a gimbal at the top, the gimbal carries the main scaffold, and a <strong>headphone-style head interface</strong> lets the whole scaffold follow the user's head as they move. Counterbalanced arms on the scaffold hold LED panel enclosures that <strong>magnetically clamp onto the user's hair</strong> with the LEDs shining down. I'm designing the panel enclosures, their ducted airflow, and the head interface, and integrating the counterbalanced arms into the system.
+              As a <strong>mechanical engineering consultant</strong> with ESB, I worked with an early-stage hardware startup on a salon device that uses LED light to lighten the outer layer of a client's hair. The final proof of concept is a <strong>double-walled dome</strong> lined with LED panels, a <strong>rear panel</strong> for longer hair, and <strong>ear cups</strong> that center the dome on the head, all carried by a <strong>gas-spring arm on a rolling floor stand</strong> so no weight rests on the client. The LEDs put roughly <strong>110 W</strong> of heat into the hair, so a big part of the work was the <strong>hair cooling system</strong>: a fan box that pushes air through five ducts into the dome, where <strong>341 jets</strong> blow fresh room air straight down onto the hair. We sized it with a MATLAB optimizer, checked it with two ANSYS Fluent CFD studies, and delivered a working prototype at the client handoff.
             </p>
             <div class="spec-strip">
-              <div class="spec"><span>Role</span><b>Mechanical Engineering Consultant</b></div>
-              <div class="spec"><span>Organization</span><b>ESB · UC Berkeley</b></div>
-              <div class="spec"><span>Client</span><b>Hardware Startup</b></div>
-              <div class="spec"><span>Focus</span><b>LED Enclosures &amp; Head Interface</b></div>
-              <div class="spec"><span>Timeline</span><b>Sept – Nov 2026</b></div>
-              <div class="spec"><span>Status</span><b>In Progress</b></div>
+              <div class="spec"><span>Role</span><b>ME Consultant</b></div>
+              <div class="spec"><span>Timeline</span><b>Sept – Dec 2026</b></div>
+              <div class="spec"><span>Heat Load</span><b>~110 W</b></div>
+              <div class="spec"><span>Jet Array</span><b>341 × Ø4.5 mm</b></div>
+              <div class="spec"><span>Airflow</span><b>64.6 L/s @ 186 Pa</b></div>
+              <div class="spec"><span>CFD Mean h</span><b>131 W/m²K</b></div>
             </div>
           </div>
           <div class="lead-media">
-            <div class="shot">
-              <svg class="nda-art" viewBox="0 0 640 300" role="img" aria-label="Abstract illustration of an adjustable LED panel stand; project images withheld under NDA">
-                <defs>
-                  <pattern id="grid-esb-lead" width="20" height="20" patternUnits="userSpaceOnUse">
-                    <path d="M20 0H0V20" fill="none" stroke="rgba(214,228,246,0.06)" stroke-width="1"/>
-                  </pattern>
-                </defs>
-                <rect width="640" height="300" fill="url(#grid-esb-lead)"/>
-                <g fill="none" stroke="#3fa9ff" stroke-width="4" stroke-linecap="round">
-                  <path d="M190 250 L190 222"/>
-                  <path d="M190 222 L270 140"/>
-                  <path d="M270 140 L370 162"/>
-                  <path d="M370 162 L430 100"/>
-                </g>
-                <rect x="158" y="248" width="64" height="10" rx="3" fill="#3fa9ff" opacity="0.5"/>
-                <g fill="#07090f" stroke="#3fa9ff" stroke-width="3">
-                  <circle cx="190" cy="222" r="9"/>
-                  <circle cx="270" cy="140" r="9"/>
-                  <circle cx="370" cy="162" r="9"/>
-                </g>
-                <rect x="414" y="70" width="66" height="30" rx="5" transform="rotate(45 447 85)" fill="rgba(63,169,255,0.18)" stroke="#3fa9ff" stroke-width="2.5"/>
-                <path d="M270 140 m-26 0 a26 26 0 0 1 13 -22.5" fill="none" stroke="#8b97a8" stroke-width="1.5" stroke-dasharray="4 4"/>
-                <path d="M370 162 m20 8 a22 22 0 0 0 6 -23" fill="none" stroke="#8b97a8" stroke-width="1.5" stroke-dasharray="4 4"/>
-                <text x="320" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#5b6577" letter-spacing="2">CLIENT PROJECT · UNDER NDA</text>
-              </svg>
-              <span class="label">Illustrative only · project images withheld under NDA</span>
+            <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+              <img src="images/esb_full_system.jpg" alt="Full prototype: dome with cooling ducts on a gas-spring arm and rolling stand, with the fan box on the stand tray" onload="phHide(this)" onerror="imgHide(this)">
+              <span class="label">Final prototype · dome, rear panel, arm, stand &amp; fan box</span>
             </div>
           </div>
         </div>
@@ -551,10 +508,10 @@
           </div>
         </div>
         <p>
-          The system has to hold LED panels against the user's hair for a full session while the user moves their head. The panels need to <strong>clamp securely without pulling or pinching</strong>, keep the LEDs aimed down at the hair, and <strong>stay cool and comfortable</strong> even though the electronics inside generate heat. The stand has to <strong>follow the user's head smoothly</strong> without the user carrying any of its weight.
+          After a product pivot agreed with the client, the goal became lighting the outer "canopy" of the hair evenly as it naturally falls, from the roots to tips up to <strong>20 inches</strong> long. All of the hair has to be exposed at once without readjusting the system, and the device has to <strong>tolerate moderate head movement</strong>, stay easy for a stylist to set up, and <strong>never use the client's head, neck, or shoulders to carry load</strong>.
         </p>
         <p>
-          On top of that, it has to fit a <strong>wide range of head sizes</strong>, be fast for an operator to set up, and fit inside the <strong>thermal, ergonomic, and space constraints</strong> defined by the client's engineering team.
+          Heat was the hardest constraint. Earlier testing had shown the hair needs <strong>active cooling</strong>, and the LED panels need their own cooling too. Robotics and other high-cost systems were out of scope, so every solution had to be mechanical, printable, or bought off the shelf.
         </p>
       </div>
 
@@ -568,88 +525,220 @@
           </div>
         </div>
         <ul>
-          <li><strong>Floor stand and gimbal:</strong> a floor-standing base with a gimbal at the top that carries the main scaffold</li>
-          <li><strong>Head interface:</strong> a headphone-style interface couples the scaffold to the user's head, so the gimbaled scaffold follows their movements</li>
-          <li><strong>Counterbalanced arms:</strong> gas-spring arms on the scaffold position the LED panels and hold them in place, keeping the load off the user</li>
-          <li><strong>LED panel enclosures:</strong> magnets clamp each enclosure onto a section of the user's hair, with the LED arrays shining down onto it</li>
+          <li><strong>Top panel (dome):</strong> a load-bearing outer dome and a perforated inner dome that carries the LED panels, shaped to an elliptical head model so the light-to-hair distance stays even across the crown</li>
+          <li><strong>Ear adjustment:</strong> a lead screw gives about 0.5 in of side-to-side travel per ear cup, and a spring-loaded ball detent gives about 0.8 in of height adjustment to set the LED-to-hair gap</li>
+          <li><strong>Rear panel:</strong> hair is threaded through a gap below the dome and pressed flat between a liquid-cooled cold plate and an LED panel with an acrylic face, held by magnets and draw latches</li>
+          <li><strong>Mounting:</strong> a counterbalanced gas-spring monitor arm on a rolling, height-adjustable stand lets the stylist float the dome into place and lock it</li>
+          <li><strong>Hair cooling:</strong> a fan box feeds five flexible ducts into the gap between the two dome walls, which releases the air through 341 jets aimed at the hair</li>
         </ul>
+        <div class="project-images tall">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/esb_dome_front.jpg" alt="Front view of the dome showing the ear cups, inner dome opening, and cooling ducts clamped to the outer dome" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Front view · ear cups and ducts feeding the dome</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <video src="images/esb_demo.mp4" poster="images/esb_demo_poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Demonstration of the prototype on a seated user with the cooling system running"></video>
+            <span class="label">Demo at the client handoff · cooling on</span>
+          </div>
+        </div>
       </div>
 
-      <!-- STAGE 03 - MY ROLE -->
+      <!-- STAGE 03 - THERMAL PROBLEM -->
       <div class="stage">
         <div class="stage-head">
           <span class="stage-no">03</span>
           <div>
-            <div class="stage-eyebrow">Scope</div>
-            <h3 class="stage-title">My Role</h3>
+            <div class="stage-eyebrow">Cooling · First Principles</div>
+            <h3 class="stage-title">Why the Hair Needs Active Cooling</h3>
           </div>
         </div>
-        <ul>
-          <li><strong>Designing the LED panel enclosures</strong> in Onshape: magnetic clamping that grips sections of the user's hair, and a slim, tool-free housing that packages the LED arrays and flex PCBs so the light shines down onto the hair</li>
-          <li><strong>Designing the ducted airflow path</strong> inside the enclosures to keep the user's hair cool, validated with ANSYS thermal simulation</li>
-          <li><strong>Designing the headphone-style head interface</strong> that lets the gimbaled stand follow the user's head movements</li>
-          <li><strong>Integrating the gas-spring counterbalanced arms</strong> that mount the panels to the scaffold</li>
-        </ul>
+        <p>
+          The LED panels put out <strong>356 mW/cm²</strong>. Dark hair absorbs about <strong>90%</strong> of that, so over a 95th-percentile head the hair takes in roughly <strong>110 W</strong>. Hair has almost no thermal mass, and our transient model showed that without active cooling it passes <strong>60 °C within the first minute</strong> of a session.
+        </p>
+        <p>
+          We set the design limit at <strong>42.7 °C</strong>. Starting from normal skin temperature of 34 °C, that allows only one third of the 26 °C rise to 60 °C, a <strong>factor of safety of 3</strong> on the temperature rise.
+        </p>
+        <p>
+          <strong>Why impinging jets.</strong> Blowing air across the head from one side cools unevenly: the air heats up as it travels, so the far side gets warm air, and the boundary layer thickens along the way. Jets aimed straight at the hair avoid both problems. Each jet delivers fresh room-temperature air to the hair right under it, and the boundary layer is thinnest exactly where the jet lands. The double-walled dome acts as a <strong>plenum</strong>: air from the ducts slows down and spreads out between the walls, so the pressure is nearly the same everywhere and every hole makes about the same jet, no matter how far it is from a duct.
+        </p>
       </div>
 
-      <!-- STAGE 04 - APPROACH -->
+      <!-- STAGE 04 - OPTIMIZER -->
       <div class="stage">
         <div class="stage-head">
           <span class="stage-no">04</span>
           <div>
-            <div class="stage-eyebrow">Process</div>
-            <h3 class="stage-title">Approach</h3>
+            <div class="stage-eyebrow">Analysis · MATLAB</div>
+            <h3 class="stage-title">Sizing the Jet Array</h3>
           </div>
         </div>
         <p>
-          <strong>Scoping an ambiguous problem.</strong> We started by working with the client to turn the open-ended brief into a <strong>prioritized problem list</strong>, concrete <strong>success criteria</strong>, and the <strong>test methods</strong> used to judge each one, so "does it work?" has a measurable answer.
+          A MATLAB optimizer swept every combination of <strong>hole diameter</strong> (3–8 mm in 0.25 mm steps), <strong>hole spacing</strong> (12–40 mm in 2 mm steps), and <strong>airflow</strong> (7.1–56.6 L/s in 0.47 L/s steps), <strong>33,390 candidate designs</strong> in all. For each one it estimated the heat transfer coefficient with the <strong>Martin correlation</strong> for impinging jet arrays, the temperature rise of the air, and the resulting hair temperature. To stay conservative it applied a <strong>20% knockdown</strong> on heat transfer and used the worst-case 16 mm stand-off. It threw out holes under 3 mm (not reliably printable), spacing over 8 diameters (leaves uncooled patches), and anything outside the correlation's valid range.
         </p>
         <p>
-          <strong>Exploring architectures.</strong> With the form factor left open, we generated and compared multiple concepts, documenting the trade-offs of each in <strong>decision matrices</strong>. A recurring theme was <strong>cost versus complexity</strong>: weighing motorized, actively controlled solutions against simpler passive mechanisms, and choosing the passive route wherever it meets the requirement.
+          <strong>Picking the quietest design.</strong> Every design that passed got a noise score based on the standard fan sound-power relationship. The fan constant is the same for every design, so it drops out and the score is only used to rank designs against each other:
         </p>
+        <div class="eq-block">
+          L<sub>W</sub> = K<sub>s</sub> + 10 log₁₀(Q) + 20 log₁₀(ΔP)<br>
+          L = 10 log₁₀(Q) + 20 log₁₀(ΔP) &nbsp;(K<sub>s</sub> dropped)<br>
+          N = A / (0.866 S²) &nbsp;&nbsp;&nbsp; v = Q / (N · πD²/4)<br>
+          ΔP = 1.25 · ρv² / (2 C<sub>d</sub>²), &nbsp; C<sub>d</sub> = 0.65
+        </div>
         <p>
-          <strong>Building early.</strong> Rather than a long paper phase, we move to <strong>rough physical prototypes</strong> as soon as a concept is worth testing, then refine the promising ones in <strong>Onshape</strong>. Bench builds and <strong>custom test fixtures</strong> let us check each mechanism against the agreed success criteria instead of relying on intuition.
-        </p>
-        <p>
-          <strong>Adapting to change.</strong> Midway through the engagement, the client shifted the product direction. We re-scoped with them, carried forward the findings that still applied, and restarted concept work on the new objectives without moving the final deadline.
+          The optimizer counts how many holes fit on the cap at spacing S, finds the jet speed, and treats each hole as an orifice with 25% added for plenum and duct losses. Because pressure counts twice as much as airflow in the score, it favors moving enough air through larger, low-resistance holes rather than forcing it through small holes at high speed. The winner was <strong>341 holes at Ø4.5 mm</strong>, giving a mean jet speed of about <strong>11.9 m/s</strong> at a 12–16 mm stand-off from the head.
         </p>
       </div>
 
-      <!-- STAGE 05 - DELIVERABLES -->
+      <!-- STAGE 05 - FANS & FAN BOX -->
       <div class="stage">
         <div class="stage-head">
           <span class="stage-no">05</span>
           <div>
-            <div class="stage-eyebrow">Handoff</div>
-            <h3 class="stage-title">Deliverables</h3>
+            <div class="stage-eyebrow">Component Selection</div>
+            <h3 class="stage-title">Fan Selection &amp; Fan Box</h3>
           </div>
         </div>
         <p>
-          The engagement closes with a <strong>proof of concept</strong>: a report that makes the case, backed by evidence, that the proposed mechanics will work. It includes <strong>CAD models</strong>, <strong>trade studies</strong>, <strong>bench-level prototypes</strong>, at least one <strong>physical demonstration</strong>, a <strong>bill of materials</strong>, and <strong>assembly and test documentation</strong>, presented to the client's leadership team. Along the way, we provide biweekly written progress updates and hold a mid-project <strong>design review</strong> with the client before committing to final concepts.
+          With the cap's required airflow and pressure known, we plotted its <strong>system curve</strong> against real fan curves: San Ace 9BMC blowers (digitized from the catalog), Delta BFB1012EH blowers, quiet 127 mm blowers, and standard 120 mm axial fans. The quiet blowers and axial fans could not build enough pressure to push air through the holes. <strong>Four San Ace 9BMC12P2G001 blowers</strong> hit the target at <strong>62% speed</strong>, delivering about <strong>64.6 L/s at 186 Pa</strong> while running under half their maximum static pressure. That keeps them quieter and leaves headroom if longer hoses or tighter bends add loss.
         </p>
+        <p>
+          The fan box holds the four blowers with their outlets pointed at the lid, where the five duct ports are. The ports are deliberately placed <strong>away from the blower outlets</strong>, so the box acts as a small plenum and shares the air evenly (about 12.9 L/s per duct) instead of one duct taking most of one blower's flow. To save time and cost, the box is an off-the-shelf plastic tote drilled for the fans and duct fittings.
+        </p>
+        <div class="project-images">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/esb_fanbox.jpg" alt="Fan box built from a clear plastic tote with blowers, power supply, and wiring" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Fan box · blowers and power supply</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/esb_sanace_blower.png" alt="San Ace 9BMC blower" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">San Ace 9BMC blower (×4) · manufacturer image</span>
+          </div>
+        </div>
       </div>
 
-      <!-- STAGE 06 - LEARNING -->
+      <!-- STAGE 06 - JET CAP & DUCTS -->
       <div class="stage">
         <div class="stage-head">
           <span class="stage-no">06</span>
           <div>
+            <div class="stage-eyebrow">CAD · Manufacturing</div>
+            <h3 class="stage-title">Double-Wall Jet Cap &amp; Ducts</h3>
+          </div>
+        </div>
+        <p>
+          The top panel is two printed shells nested together. The <strong>inner dome</strong> has a 3.2 mm wall and carries all 341 jet holes. The <strong>outer dome</strong> sits 32 mm above it and closes off the plenum. The two are held together with <strong>M3 hex standoffs</strong> that drop into printed 4.8 mm hex pockets so they can't spin while the screws go in, with every standoff hole kept at least 8.4 mm from the nearest edge.
+        </p>
+        <p>
+          <strong>Five duct stubs</strong> (Ø70 mm outside, Ø64 mm bore) feed the plenum: two at the front, two at the back, and one on the crown. Adding the crown duct helped the top of the cap, but CFD showed it was stealing air from the steep holes at the back. <strong>Dropping that duct 30 mm lower</strong> fixed most of the problem. Flexible foil ducting with hose clamps runs from the fan box to each stub.
+        </p>
+        <div class="project-images">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/esb_duct_ports.png" alt="CAD of the top dome showing the five duct ports and arm mounting plate" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Duct ports on the dome (CAD)</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/esb_dome_ducts.jpg" alt="Assembled dome with five foil ducts clamped to the duct ports" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Built dome with all five ducts attached</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 07 - FLOW CFD -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">07</span>
+          <div>
+            <div class="stage-eyebrow">Simulation · CFD</div>
+            <h3 class="stage-title">Flow Uniformity in ANSYS Fluent</h3>
+          </div>
+        </div>
+        <p>
+          To check that air actually reaches every hole evenly, we modeled the air itself in <strong>Ansys Fluent</strong>: the ducts, the plenum, all 341 jet holes, and the gap down to a simplified 95th-percentile head, inside a box of room air. The cap is symmetric left to right, so we modeled one half with a symmetry plane to stay under the Student cell limit. The <strong>poly-hexcore mesh</strong> used curvature-based sizing from 0.75 to 6 mm (about six cells across each hole) plus three boundary layers, for roughly <strong>870,000 cells</strong>. We ran it steady and incompressible with the <strong>SST k-ω</strong> model, set each duct inlet to the fans' operating point, and used a Python script to sample the jet velocity at the center of every hole. The target was every hole within <strong>±10% of the average</strong>.
+        </p>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/esb_cfd_velocity.png" alt="Ansys Fluent streamlines of air velocity through the ducts, plenum, and jets onto the head" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Air velocity streamlines across the head (Ansys Fluent)</span>
+          </div>
+        </div>
+        <p>
+          We went through three duct layouts. <strong>Model 1b</strong> used four ducts and got 319 of 345 sampled holes within ±10%, but the steep rear holes were starved, with the worst one 19% low. <strong>Model 1c</strong> added a crown duct, which evened out the top but pulled even more air from the rear row (worst hole 23% low). <strong>Model 1d</strong> lowered the crown duct by 30 mm and was the turning point: <strong>335 of 345 holes within ±10%</strong>, the spread tightened from 5.7% to <strong>4.8%</strong>, and the worst hole improved to 15% low.
+        </p>
+        <div class="project-images feature">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/esb_cfd_uniformity.png" alt="Per-hole flow deviation maps for duct layouts 1b, 1c, and 1d" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Per-hole flow vs. average for each duct layout · 1b → 1c → 1d</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 08 - HEAT TRANSFER CFD -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">08</span>
+          <div>
+            <div class="stage-eyebrow">Simulation · CFD</div>
+            <h3 class="stage-title">Heat Transfer Validation</h3>
+          </div>
+        </div>
+        <p>
+          The flow model showed the air was evenly split, but its mesh was too coarse at the head to predict heat transfer. So we built a finer model of <strong>one representative row of jets</strong>: a 161.5 mm strip from the crown to the edge of the cap covering eight jet rows, with symmetry planes on its sides so it behaves as if surrounded by identical rows. The mesh has about <strong>708,000 cells</strong> with a 10 µm first cell on the head (y+ ≈ 0.3). The head was held at a fixed temperature so the convective coefficient h could be measured against the 21 °C supply air.
+        </p>
+        <p>
+          Averaged over the head, the model gives <strong>h = 131 W/m²K against the 96 W/m²K required</strong>. That falls between our MATLAB design value (117) and the uncorrected Martin correlation (146), which backs up the hand calculation. h is highest at the crown and falls toward the edge, from 152 in the first row to 104 in the last, because air from earlier jets flows outward along the head and bends the later jets. <strong>Every row still clears 96 W/m²K</strong>, for predicted hair temperatures of <strong>35.6 °C to 41.3 °C</strong>, all under the 42.7 °C limit.
+        </p>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/esb_h_per_row.png" alt="Bar chart of average convective coefficient per jet row, all above the 96 W/m²K requirement" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Average h per jet row, crown → edge · 12 mm gap</span>
+          </div>
+        </div>
+        <p>
+          Within each row, h isn't uniform: thin streaks between jets, where neighboring jets meet and the air slows, dip below 96 W/m²K. Several things suggest the model is conservative there. It treats hair as a smooth solid, but real hair is porous, so jet air pushes into it and fibers sticking up into the flow get cooled directly, which helps most in exactly those slow streaks. The heat load also assumes all the LED energy is absorbed at the hair surface with none carried off by blood flow in the scalp, and the 42.7 °C target already has a factor of safety of 3 below 60 °C.
+        </p>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/esb_cfd_htc.png" alt="Ansys Fluent contour of surface heat transfer coefficient along one row of jets" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Surface heat transfer coefficient along one row of jets (Ansys Fluent)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 09 - HANDOFF & NEXT STEPS -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">09</span>
+          <div>
+            <div class="stage-eyebrow">Handoff</div>
+            <h3 class="stage-title">Deliverables &amp; Next Steps</h3>
+          </div>
+        </div>
+        <p>
+          The engagement closed with an in-person handoff: a <strong>working physical prototype</strong>, a live demonstration, a final presentation, and a documentation package with CAD, a bill of materials, assembly notes, and the analysis behind every decision. Along the way we sent weekly status briefs and held a formal <strong>design review</strong> with the client.
+        </p>
+        <p>
+          The CFD says the design should meet the cooling target, but that needs to be confirmed on hardware. The recommended test is to hold a printed section of the inner dome <strong>12 mm above a hair swatch on a heated head form</strong> at the design airflow and LED load, and measure hair temperature both directly under a hole and midway between holes. If the between-hole readings run hot, tighter hole spacing or a higher fan speed would fix it, and if more cooling is needed the supply air can be <strong>pre-chilled at the fan box intake</strong> with a chilled-water coil or thermoelectric cooler.
+        </p>
+      </div>
+
+      <!-- STAGE 10 - LEARNING -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">10</span>
+          <div>
             <div class="stage-eyebrow">Reflection</div>
-            <h3 class="stage-title">What I'm Learning</h3>
+            <h3 class="stage-title">What I Learned</h3>
           </div>
         </div>
         <ul>
-          <li>Designing parts that sit in <strong>direct contact with a user</strong>, where grip, comfort, and heat all have to work at once</li>
-          <li>How to <strong>scope an ambiguous, first-of-its-kind problem</strong> into measurable requirements and test methods</li>
-          <li>Running a <strong>real client engagement</strong>: progress updates, design reviews, and adapting quickly when the client changes direction</li>
+          <li>Turning a vague requirement ("the hair needs cooling") into a <strong>numeric design limit</strong> and a design space a script can search</li>
+          <li>Using <strong>two levels of CFD</strong>, a coarse full-system flow model and a fine single-row heat transfer model, each answering the question the other can't</li>
+          <li>Being honest about where a model is weak, and planning the <strong>physical test</strong> that would settle it</li>
+          <li>Running a <strong>real client engagement</strong>: weekly updates, a design review, and re-scoping quickly when the client changed direction</li>
         </ul>
         <p>
-          <strong>Skills:</strong> Onshape · ANSYS · Enclosure design · Magnetic clamping · Airflow &amp; thermal design · System integration · Rapid prototyping · Client communication
+          <strong>Skills:</strong> Onshape · MATLAB · Ansys Fluent CFD · Jet-impingement heat transfer · Fan &amp; system curves · 3D printing · System integration · Client communication
         </p>
-        <div class="nda-note">
-          <span class="glyph">◈</span>
-          <span>This project is covered by a confidentiality agreement, so the client, images, and detailed specs can't be shared here. I'm happy to talk about my process and what I learned in conversation.</span>
-        </div>
       </div>
 
     </div>
@@ -2251,7 +2340,8 @@
     if (card.dataset.badge) { badge.textContent = card.dataset.badge; return; }
     if (detail) {
       const n = detail.querySelectorAll('.project-images img, .lead-media img').length;
-      badge.textContent = n + (n === 1 ? ' image' : ' images');
+      const v = detail.querySelectorAll('.project-images video').length;
+      badge.textContent = n + (n === 1 ? ' image' : ' images') + (v ? ' · ' + v + (v === 1 ? ' video' : ' videos') : '');
     }
   });
 </script>
