@@ -1,1 +1,2349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayush Ghosh | Mechanical Engineering Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07090f;
+      --surface: #0d1119;
+      --surface-2: #121826;
+      --line: rgba(214,228,246,0.09);
+      --line-2: rgba(214,228,246,0.16);
+      --accent: #3fa9ff;
+      --accent-soft: rgba(63,169,255,0.12);
+      --text: #e8edf4;
+      --muted: #8b97a8;
+      --faint: #5b6577;
+      --sans: 'Inter', system-ui, sans-serif;
+      --display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text);
+      -webkit-font-smoothing: antialiased; line-height: 1.6;
+    }
+    body.modal-open { overflow: hidden; }
+    img { max-width: 100%; }
+    ::selection { background: var(--accent); color: #04060d; }
 
+    /* ===== NAV ===== */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      padding: 1.1rem clamp(1.1rem, 4vw, 3rem);
+      background: rgba(7,9,15,0.82); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.02em; color: var(--text); text-decoration: none; cursor: pointer; background: none; border: 0; padding: 0; }
+    .brand span { color: var(--muted); font-weight: 500; }
+    .navlinks { display: flex; gap: 0.25rem; }
+    .navlinks button, .navlinks a {
+      background: none; border: 0; color: var(--muted); font: 500 0.92rem var(--sans);
+      padding: 0.45rem 0.8rem; border-radius: 6px; cursor: pointer; text-decoration: none;
+      transition: color .2s, background .2s;
+    }
+    .navlinks button:hover, .navlinks a:hover { color: var(--text); background: var(--surface-2); }
+    .navlinks button.active { color: var(--text); }
+    .navlinks button.active::after { content: ""; display: block; height: 2px; background: var(--accent); border-radius: 2px; margin-top: 3px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* ===== SECTIONS ===== */
+    section { display: none; max-width: 1180px; margin: 0 auto; padding: clamp(2.5rem, 6vw, 5rem) clamp(1.1rem, 4vw, 3rem) 6rem; }
+    section.active { display: block; animation: fadeIn .35s ease backwards; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ===== ABOUT ===== */
+    .hero { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; min-height: 70vh; }
+    .hero .eyebrow { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); margin-bottom: 1rem; }
+    .hero h2 { font-family: var(--display); font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1; letter-spacing: -0.02em; margin: 0 0 0.6rem; }
+    .hero .role { font-size: 1.1rem; color: var(--muted); margin: 0 0 1.8rem; }
+    .hero p.bio { color: var(--muted); font-size: 1.04rem; line-height: 1.8; max-width: 60ch; margin: 0 0 2rem; }
+    .hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem; font: 600 0.92rem var(--sans);
+      padding: 0.75rem 1.25rem; border-radius: 8px; text-decoration: none; cursor: pointer;
+      border: 1px solid var(--line-2); color: var(--text); background: var(--surface); transition: border-color .2s, background .2s;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #04060d; }
+    .btn.primary:hover { background: #6cbcff; }
+    .about-photo { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-2); }
+    .about-photo img { display: block; width: 100%; }
+    .award-badge {
+      position: absolute; left: 14px; bottom: 14px; background: rgba(7,9,15,0.85); backdrop-filter: blur(6px);
+      border: 1px solid var(--line-2); padding: 0.4rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+    }
+
+    /* ===== PROJECTS GRID ===== */
+    .page-head { margin-bottom: 1.8rem; }
+    .page-head h2 { font-family: var(--display); font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -0.02em; margin: 0 0 1.4rem; line-height: 1; }
+    .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .filters .label { color: var(--faint); font-size: 0.85rem; margin-right: 0.3rem; }
+    .filters button {
+      font: 500 0.88rem var(--sans); color: var(--muted); background: transparent;
+      border: 1px solid var(--line-2); border-radius: 999px; padding: 0.42rem 1rem; cursor: pointer; transition: all .2s;
+    }
+    .filters button:hover { color: var(--text); border-color: var(--muted); }
+    .filters button.active { color: #04060d; background: var(--text); border-color: var(--text); }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.4rem; margin-top: 2rem; }
+    .project-card {
+      display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); overflow: hidden; cursor: pointer; transition: transform .25s ease, border-color .25s ease;
+    }
+    .project-card:hover { transform: translateY(-4px); border-color: var(--line-2); }
+    .project-card.hidden { display: none; }
+    .card-thumb { position: relative; aspect-ratio: 16 / 10; background: #0a0e16; overflow: hidden; }
+    .card-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 1rem; display: block; transition: transform .4s ease; }
+    .project-card:hover .card-thumb img { transform: scale(1.04); }
+    .card-thumb svg.nda-art { width: 100%; height: 100%; display: block; transition: transform .4s ease; }
+    .project-card:hover .card-thumb svg.nda-art { transform: scale(1.04); }
+    .card-thumb .tick { display: none; }
+    .thumb-badge {
+      position: absolute; top: 10px; right: 10px; font: 500 0.68rem var(--mono); color: var(--muted);
+      background: rgba(7,9,15,0.8); border: 1px solid var(--line); padding: 0.2rem 0.5rem; border-radius: 5px;
+    }
+    .card-body { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.15rem 1.25rem 1.3rem; flex: 1; }
+    .card-meta { display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; }
+    .card-date { font: 500 0.74rem var(--mono); color: var(--faint); }
+    .card-cat { font-size: 0.72rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 0.15rem 0.55rem; border-radius: 999px; }
+    .card-body h3 { font-family: var(--display); font-size: 1.12rem; line-height: 1.3; margin: 0.15rem 0 0; }
+    .card-brief { color: var(--muted); font-size: 0.92rem; line-height: 1.6; margin: 0; flex: 1; }
+    .card-cta { font-size: 0.85rem; font-weight: 600; color: var(--text); margin-top: 0.4rem; }
+    .card-cta .arw { display: inline-block; transition: transform .2s; color: var(--accent); }
+    .project-card:hover .card-cta .arw { transform: translateX(4px); }
+
+    /* ===== PROJECT OVERLAY ===== */
+    .detail-view {
+      display: none; position: fixed; inset: 0; z-index: 100; overflow-y: auto;
+      background: rgba(3,5,9,0.78); backdrop-filter: blur(8px); padding: clamp(0.5rem, 3vw, 2.5rem);
+    }
+    .detail-view.open { display: block; animation: fadeIn .25s ease both; }
+    .detail-view > .dossier, .detail-view > .project-block {
+      position: relative; max-width: 960px; margin: 0 auto; background: var(--bg);
+      border: 1px solid var(--line-2); border-radius: 14px; padding: clamp(1.3rem, 4vw, 3rem);
+      animation: rise .3s ease both;
+    }
+    @keyframes rise { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .back-btn {
+      position: sticky; top: 0; z-index: 5; display: flex; width: fit-content;
+      margin: 0 max(0px, calc((100% - 960px) / 2)) 0.8rem auto;
+      align-items: center; gap: 0.6rem; cursor: pointer; padding: 0.3rem 0.3rem 0.3rem 0.9rem;
+      background: rgba(18,24,38,0.92); backdrop-filter: blur(6px); border: 1px solid var(--line-2); border-radius: 999px;
+      color: var(--muted); font: 500 0.82rem var(--sans);
+    }
+    .back-btn .x {
+      display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+      background: var(--surface); color: var(--text); font-size: 0.95rem;
+    }
+    .back-btn:hover { border-color: var(--accent); color: var(--text); }
+
+    /* detail content */
+    .detail-lead { margin-bottom: 1rem; }
+    .lead-eyebrow { font: 500 0.78rem var(--mono); color: var(--accent); margin-bottom: 0.8rem; }
+    .lead-grid { display: flex; flex-direction: column-reverse; gap: 1.6rem; }
+    .lead-grid > * { min-width: 0; }
+    .lead-title { font-family: var(--display); font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 1rem; }
+    .lead-sub { color: var(--muted); font-size: 1.04rem; line-height: 1.8; margin: 0; }
+    .spec-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1px;
+      background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 1.6rem;
+    }
+    .spec { background: var(--surface); padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.2rem; }
+    .spec span { font-size: 0.74rem; color: var(--faint); }
+    .spec b { font-family: var(--display); font-size: 1.02rem; font-weight: 700; color: var(--text); }
+
+    .stage { padding-top: 2.4rem; margin-top: 2.4rem; border-top: 1px solid var(--line); }
+    .stage-head { display: flex; align-items: baseline; gap: 0.9rem; margin-bottom: 1rem; }
+    .stage-no { font: 600 0.85rem var(--mono); color: var(--accent); flex-shrink: 0; }
+    .stage-eyebrow { font-size: 0.78rem; color: var(--faint); margin-bottom: 0.15rem; }
+    .stage-title { font-family: var(--display); font-size: 1.35rem; line-height: 1.25; margin: 0; }
+    .stage p, .project-block p { color: var(--muted); font-size: 1rem; line-height: 1.8; margin: 0 0 1.2rem; max-width: 75ch; }
+    .stage p strong, .project-block p strong, .lead-sub strong, .hero p strong { color: var(--text); font-weight: 600; }
+    .stage ul { color: var(--muted); font-size: 1rem; line-height: 1.8; margin: 0 0 1.2rem; padding-left: 1.2rem; max-width: 75ch; }
+    .stage ul li { margin-bottom: 0.35rem; }
+    .stage ul li strong { color: var(--text); font-weight: 600; }
+    .nda-note {
+      display: flex; gap: 0.7rem; align-items: flex-start; margin-top: 2.4rem; padding: 0.9rem 1.1rem;
+      background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius);
+      color: var(--muted); font-size: 0.88rem; line-height: 1.6;
+    }
+    .nda-note .glyph { color: var(--accent); font-family: var(--mono); flex-shrink: 0; }
+    .lead-media .shot svg.nda-art { display: block; width: 100%; height: auto; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); margin: 0.4rem 0 1.6rem; }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; line-height: 1.55; }
+    .spec-table th { font: 600 0.74rem var(--mono); letter-spacing: 0.04em; color: var(--accent); background: var(--surface); text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+    .spec-table td { color: var(--muted); padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .spec-table tr:last-child td { border-bottom: 0; }
+    .spec-table td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+    .spec-table td.num { font-family: var(--mono); font-size: 0.86rem; white-space: nowrap; }
+    .verdict { display: inline-block; font: 600 0.72rem var(--mono); padding: 0.15rem 0.55rem; border-radius: 999px; }
+    .verdict.pass { color: #6fd39b; background: rgba(111,211,155,0.12); }
+    .verdict.fail { color: #ff8a7a; background: rgba(255,138,122,0.12); }
+    .eq-block { font: 500 0.88rem var(--mono); color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1.1rem; margin: 0 0 1.2rem; max-width: 75ch; line-height: 1.9; overflow-x: auto; }
+    .project-images.tall img { height: 520px; }
+    .project-block h3 { font-family: var(--display); font-size: clamp(1.6rem, 3.5vw, 2.2rem); line-height: 1.15; margin: 0 0 0.6rem; }
+    .project-block .work-date { font: 500 0.78rem var(--mono); color: var(--accent); margin: 0 0 1.6rem; }
+
+    /* images */
+    .project-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 0.4rem 0 1.6rem; }
+    .project-images > * { min-width: 0; }
+    .shot { position: relative; background: #0a0e16; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .shot .tick { display: none; }
+    .shot img { display: block; width: 100%; height: 320px; object-fit: contain; padding: 0.8rem; position: relative; z-index: 2; }
+    .lead-media .shot img { height: auto; max-height: 520px; }
+    .shot video { display: block; width: 100%; height: 520px; object-fit: contain; background: #000; position: relative; z-index: 2; }
+    @media (max-width: 860px) { .shot video { height: 420px; } }
+    .project-images.stack, .project-images.feature, .project-images.pcb, .project-images.eq { grid-template-columns: 1fr; }
+    .project-images.stack img, .project-images.pcb img { height: auto; max-height: 560px; }
+    .project-images.feature img { height: auto; max-height: 620px; }
+    .project-images.eq img { height: auto; max-height: 300px; }
+    .project-images.calcs { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .project-images.calcs img { height: 520px; }
+    .shot .label {
+      display: block; padding: 0.55rem 0.85rem; font-size: 0.78rem; color: var(--muted);
+      border-top: 1px solid var(--line); background: var(--surface); position: relative; z-index: 3;
+    }
+    .shot .ph {
+      position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.4rem; font-size: 0.8rem; color: var(--faint); text-align: center;
+    }
+    .shot .ph .glyph { font-size: 1.4rem; color: var(--accent); }
+    .shot .ph small { font-family: var(--mono); font-size: 0.7rem; }
+
+    /* links */
+    .btn-link {
+      display: inline-block; font: 600 0.9rem var(--sans); color: #04060d; background: var(--accent);
+      text-decoration: none; padding: 0.7rem 1.2rem; border-radius: 8px;
+    }
+    .btn-link:hover { background: #6cbcff; }
+    .inline-link { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(63,169,255,0.4); }
+
+    /* back to top */
+    #toTop {
+      position: fixed; right: 1.4rem; bottom: 1.4rem; z-index: 120; opacity: 0; pointer-events: none;
+      font: 600 0.82rem var(--sans); color: var(--text); background: var(--surface-2); border: 1px solid var(--line-2);
+      border-radius: 999px; padding: 0.6rem 1rem; cursor: pointer; transition: opacity .25s, border-color .2s;
+    }
+    #toTop.show { opacity: 1; pointer-events: auto; }
+    #toTop:hover { border-color: var(--accent); }
+
+    footer {
+      max-width: 1180px; margin: 0 auto; padding: 2rem clamp(1.1rem, 4vw, 3rem); border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--faint); font-size: 0.85rem;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; min-height: 0; }
+      .card-grid { grid-template-columns: 1fr; }
+      .shot img { height: 240px; }
+      .project-images.calcs img { height: 420px; }
+      .navlinks button, .navlinks a { padding: 0.4rem 0.55rem; font-size: 0.86rem; }
+      .brand span { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <button class="brand" onclick="showSection('about')">Ayush Ghosh <span>/ Mechanical Engineering</span></button>
+  <div class="navlinks">
+    <button class="active" data-target="about" onclick="showSection('about', this)">About</button>
+    <button data-target="projects" onclick="showSection('projects', this)">Projects</button>
+  </div>
+</nav>
+
+<!-- ============================================================= -->
+<!-- ABOUT PAGE -->
+<!-- ============================================================= -->
+<section id="about" class="active">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">UC Berkeley · Mechanical Engineering · EECS minor</div>
+      <h2>Ayush Ghosh</h2>
+      <p class="role">Mechanical engineer working across hardware, electronics, and software.</p>
+      <p class="bio">
+          I'm a Mechanical Engineering student at UC Berkeley minoring in Electrical Engineering and Computer Science (EECS). I enjoy full-stack engineering, taking a project from hardware design and analysis through the electrical systems and software that bring it to life. My work centers on turning engineering principles into practical, manufacturable solutions through CAD, FEA, prototyping, and system-level thinking, and I'm at my best on open-ended problems that cross mechanical, electrical, and software domains.
+      </p>
+      <div class="hero-actions">
+        <button class="btn primary" onclick="showSection('projects')">View projects</button>
+      </div>
+    </div>
+    <div class="about-photo">
+      <img src="images/ayush_ghosh_about.jpg" alt="Ayush Ghosh">
+      <div class="award-badge">ACTE Trophy Winner</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================= -->
+<!-- PROJECTS PAGE -->
+<!-- ============================================================= -->
+<section id="projects">
+
+  <!-- ---- GRID (THUMBNAILS) ---- -->
+  <div class="grid-mode" id="grid-projects">
+    <div class="page-head">
+      <h2>Projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <span class="label">Category</span>
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="hardware">Hardware</button>
+        <button data-filter="software">Software</button>
+        <button data-filter="research">Research</button>
+      </div>
+    </div>
+    <div class="card-grid">
+
+      <article class="project-card" data-project="module" data-cat="hardware" tabindex="0"
+               onclick="openProject('module')" onkeydown="cardKey(event,'module')">
+        <div class="card-thumb">
+          <span class="tick tl"></span><span class="tick br"></span>
+          <span class="thumb-badge"></span>
+          <img src="images/module_exploded.png" alt="Formula SAE battery module exploded view thumbnail">
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-date">January 2026 - Present</span><span class="card-cat">Hardware</span></div>
+          <h3>Formula SAE Battery Module Design</h3>
+          <p class="card-brief">Design of a 42-cell, 14s3p accumulator module, from the full stack-up and sensing integration to a polycarbonate cell plate sized by electrical and crash-load hand calcs and validated with FEA, plus MATLAB sizing of the nylon module fasteners.</p>
+          <span class="card-cta">View Project <span class="arw">→</span></span>
+        </div>
+      </article>
+
+      <article class="project-card" data-project="esb" data-cat="hardware" tabindex="0"
+               onclick="openProject('esb')" onkeydown="cardKey(event,'esb')">
+        <div class="card-thumb">
+          <span class="tick tl"></span><span class="tick br"></span>
+          <span class="thumb-badge"></span>
+          <img src="images/esb_dome_front.jpg" alt="LED hair irradiation device dome with cooling ducts thumbnail">
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-date">September 2026 - December 2026</span><span class="card-cat">Hardware</span></div>
+          <h3>LED Hair Irradiation Device &amp; Cooling System</h3>
+          <p class="card-brief">Mechanical engineering consultant with Engineering Solutions at Berkeley: an LED hair irradiation device with a 341-jet impingement cooling dome, sized with a MATLAB optimizer over 33,390 designs and validated in Ansys Fluent CFD.</p>
+          <span class="card-cta">View Project <span class="arw">→</span></span>
+        </div>
+      </article>
+
+      <article class="project-card" data-project="fsae" data-cat="hardware" tabindex="0"
+               onclick="openProject('fsae')" onkeydown="cardKey(event,'fsae')">
+        <div class="card-thumb">
+          <span class="tick tl"></span><span class="tick br"></span>
+          <span class="thumb-badge"></span>
+          <img src="images/Attic.png" alt="Formula SAE Accumulator Attic thumbnail">
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-date">January 2026 - Present</span><span class="card-cat">Hardware</span></div>
+          <h3>Formula SAE Accumulator Attic Electrical Architecture</h3>
+          <p class="card-brief">High-voltage battery enclosure and custom busbar power distribution for a Formula SAE electric race car, designed, thermally validated, and instrumented for testing.</p>
+          <span class="card-cta">View Project <span class="arw">→</span></span>
+        </div>
+      </article>
+
+      <article class="project-card" data-project="quad" data-cat="hardware software" tabindex="0"
+               onclick="openProject('quad')" onkeydown="cardKey(event,'quad')">
+        <div class="card-thumb">
+          <span class="tick tl"></span><span class="tick br"></span>
+          <span class="thumb-badge"></span>
+          <img src="images/quad_pcb_board.jpeg" alt="Custom quadcopter flight-controller PCB thumbnail">
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-date">June 2026 - Present</span><span class="card-cat">Hardware · Software</span></div>
+          <h3>Custom Quadcopter</h3>
+          <p class="card-brief">A fully custom quadcopter built from the airframe up, FEA-validated frame, a KiCad flight-controller PCB, and flight firmware written from scratch.</p>
+          <span class="card-cta">View Project <span class="arw">→</span></span>
+        </div>
+      </article>
+
+      <article class="project-card" data-project="cal" data-cat="research hardware software" tabindex="0"
+               onclick="openProject('cal')" onkeydown="cardKey(event,'cal')">
+        <div class="card-thumb">
+          <span class="tick tl"></span><span class="tick br"></span>
+          <span class="thumb-badge"></span>
+          <img src="images/woo_1.jpg" alt="CAL research thumbnail">
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-date">February 2026 - Present</span><span class="card-cat">Research</span></div>
+          <h3>Design for Emerging and Nanoscale Manufacturing, UC Berkeley</h3>
+          <p class="card-brief">Machine learning and MLOps pipelines for Computed Axial Lithography (CAL) volumetric 3D printing, solving the inverse projection problem with neural networks.</p>
+          <span class="card-cta">View Project <span class="arw">→</span></span>
+        </div>
+      </article>
+      <article class="project-card" data-project="filter" data-cat="hardware" tabindex="0"
+               onclick="openProject('filter')" onkeydown="cardKey(event,'filter')">
+        <div class="card-thumb">
+          <span class="tick tl"></span><span class="tick br"></span>
+          <span class="thumb-badge"></span>
+          <img src="images/filter_cad_1.png" alt="Mechanical water filtration system thumbnail">
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-date">September 2026</span><span class="card-cat">Hardware</span></div>
+          <h3>Mechanical Emergency Water Filtration System</h3>
+          <p class="card-brief">A purely mechanical, human-powered 0.2 µm filtration system delivering 10 L/min from ambient water, with accumulator backwash and gravity coast-down, validated with MATLAB, FEA, and CFD.</p>
+          <span class="card-cta">View Project <span class="arw">→</span></span>
+        </div>
+      </article>
+
+      <article class="project-card" data-project="wind" data-cat="hardware" tabindex="0"
+               onclick="openProject('wind')" onkeydown="cardKey(event,'wind')">
+        <div class="card-thumb">
+          <span class="tick tl"></span><span class="tick br"></span>
+          <span class="thumb-badge"></span>
+          <img src="images/printedAssembled.png" alt="Wind Turbine thumbnail">
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-date">March 2026 - May 2026</span><span class="card-cat">Hardware</span></div>
+          <h3>Wind Turbine Design &amp; Testing</h3>
+          <p class="card-brief">Design, FEA, and lab testing of a small-scale horizontal-axis wind turbine reaching about 58.9% aerodynamic efficiency, near the Betz limit.</p>
+          <span class="card-cta">View Project <span class="arw">→</span></span>
+        </div>
+      </article>
+
+      <article class="project-card" data-project="solar" data-cat="hardware" tabindex="0"
+               onclick="openProject('solar')" onkeydown="cardKey(event,'solar')">
+        <div class="card-thumb">
+          <span class="tick tl"></span><span class="tick br"></span>
+          <span class="thumb-badge"></span>
+          <img src="images/piezoelectric_phone_case_2.jpg" alt="Solar Phone Charger thumbnail">
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-date">September 2024 - May 2025</span><span class="card-cat">Hardware</span></div>
+          <h3>Solar-Powered Portable Phone Charger</h3>
+          <p class="card-brief">A foldable, 3D-printed solar power bank integrating ten photovoltaic panels for efficient charging without sacrificing portability.</p>
+          <span class="card-cta">View Project <span class="arw">→</span></span>
+        </div>
+      </article>
+
+      <article class="project-card" data-project="dispenser" data-cat="hardware software" tabindex="0"
+               onclick="openProject('dispenser')" onkeydown="cardKey(event,'dispenser')">
+        <div class="card-thumb">
+          <span class="tick tl"></span><span class="tick br"></span>
+          <span class="thumb-badge"></span>
+          <img src="images/sodium_bicarbonate_dispenser_1.jpg" alt="Sodium Bicarbonate Dispenser thumbnail">
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-date">February 2024 - April 2024</span><span class="card-cat">Hardware · Software</span></div>
+          <h3>Raspberry Pi Sodium Bicarbonate Dispenser</h3>
+          <p class="card-brief">A Raspberry Pi–controlled automated dosing system that stabilizes pH in aquatic tanks, driven by a first-principles chemistry dosing calculator.</p>
+          <span class="card-cta">View Project <span class="arw">→</span></span>
+        </div>
+      </article>
+
+      <article class="project-card" data-project="dic" data-cat="research software" tabindex="0"
+               onclick="openProject('dic')" onkeydown="cardKey(event,'dic')">
+        <div class="card-thumb">
+          <span class="tick tl"></span><span class="tick br"></span>
+          <span class="thumb-badge"></span>
+          <img src="images/dic4.png" alt="DIC research thumbnail">
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-date">June 2024 - August 2025</span><span class="card-cat">Research</span></div>
+          <h3>Computational Mechanics Research Group, UMBC</h3>
+          <p class="card-brief">A convolutional neural network that accelerates digital image correlation (DIC), cutting full-field displacement analysis time by roughly 98%.</p>
+          <span class="card-cta">View Project <span class="arw">→</span></span>
+        </div>
+      </article>
+
+
+
+    </div>
+  </div>
+
+  <!-- ---- DETAIL VIEWS ---- -->
+
+  <!-- DETAIL: ESB Client Engagement - LED Hair Irradiation Device -->
+  <div class="detail-view" id="detail-esb">
+    <button class="back-btn" onclick="closeProject()" aria-label="Close project">or press esc <span class="x">✕</span></button>
+    <div class="dossier">
+
+      <!-- LEAD / OVERVIEW -->
+      <div class="detail-lead">
+        <div class="lead-eyebrow">Project File // ESB-01 · Engineering Solutions at Berkeley · Client Engagement</div>
+        <div class="lead-grid">
+          <div>
+            <h2 class="lead-title">LED Hair Irradiation Device &amp; Jet-Impingement Cooling</h2>
+            <p class="lead-sub">
+              <strong>Engineering Solutions at Berkeley (ESB)</strong> is a student-run hardware engineering consulting club at UC Berkeley that partners with companies to take on real engineering projects, from early concepts through working prototypes.
+            </p>
+            <p class="lead-sub" style="margin-top:1rem;">
+              As a <strong>mechanical engineering consultant</strong> with ESB, I worked with an early-stage hardware startup on a device that uses LED panels to irradiate the outer layer of a user's hair. The final proof of concept is a <strong>double-walled dome</strong> lined with LED panels, a <strong>rear panel</strong> for longer hair, and <strong>ear cups</strong> that center the dome on the head, all carried by a <strong>gas-spring arm on a rolling floor stand</strong> so no weight rests on the client. The LEDs put roughly <strong>110 W</strong> of heat into the hair, so a big part of the work was the <strong>hair cooling system</strong>: a fan box that pushes air through five ducts into the dome, where <strong>341 jets</strong> blow fresh room air straight down onto the hair. We sized it with a MATLAB optimizer, checked it with two ANSYS Fluent CFD studies, and delivered a working prototype at the client handoff.
+            </p>
+            <div class="spec-strip">
+              <div class="spec"><span>Role</span><b>ME Consultant</b></div>
+              <div class="spec"><span>Timeline</span><b>Sept – Dec 2026</b></div>
+              <div class="spec"><span>Heat Load</span><b>~110 W</b></div>
+              <div class="spec"><span>Jet Array</span><b>341 × Ø4.5 mm</b></div>
+              <div class="spec"><span>Airflow</span><b>64.6 L/s @ 186 Pa</b></div>
+              <div class="spec"><span>CFD Mean h</span><b>131 W/m²K</b></div>
+            </div>
+          </div>
+          <div class="lead-media">
+            <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+              <img src="images/esb_full_system.jpg" alt="Full prototype: dome with cooling ducts on a gas-spring arm and rolling stand, with the fan box on the stand tray" onload="phHide(this)" onerror="imgHide(this)">
+              <span class="label">Final prototype · dome, rear panel, arm, stand &amp; fan box</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 01 - CHALLENGE -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">01</span>
+          <div>
+            <div class="stage-eyebrow">Requirements</div>
+            <h3 class="stage-title">The Challenge</h3>
+          </div>
+        </div>
+        <p>
+          After a product pivot agreed with the client, the goal became irradiating the outer "canopy" of the hair evenly as it naturally falls, from the roots to tips up to <strong>20 inches</strong> long. All of the hair has to be exposed at once without readjusting the system, and the device has to <strong>tolerate moderate head movement</strong>, stay easy for a stylist to set up, and <strong>never use the client's head, neck, or shoulders to carry load</strong>.
+        </p>
+        <p>
+          Heat was the hardest constraint. Earlier testing had shown the hair needs <strong>active cooling</strong>, and the LED panels need their own cooling too. Robotics and other high-cost systems were out of scope, so every solution had to be mechanical, printable, or bought off the shelf.
+        </p>
+      </div>
+
+      <!-- STAGE 02 - SYSTEM -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">02</span>
+          <div>
+            <div class="stage-eyebrow">Architecture</div>
+            <h3 class="stage-title">How It Works</h3>
+          </div>
+        </div>
+        <ul>
+          <li><strong>Top panel (dome):</strong> a load-bearing outer dome and a perforated inner dome that carries the LED panels, shaped to an elliptical head model so the light-to-hair distance stays even across the crown</li>
+          <li><strong>Ear adjustment:</strong> a lead screw gives about 0.5 in of side-to-side travel per ear cup, and a spring-loaded ball detent gives about 0.8 in of height adjustment to set the LED-to-hair gap</li>
+          <li><strong>Rear panel:</strong> hair is threaded through a gap below the dome and pressed flat between a liquid-cooled cold plate and an LED panel with an acrylic face, held by magnets and draw latches</li>
+          <li><strong>Mounting:</strong> a counterbalanced gas-spring monitor arm on a rolling, height-adjustable stand lets the stylist float the dome into place and lock it</li>
+          <li><strong>Hair cooling:</strong> a fan box feeds five flexible ducts into the gap between the two dome walls, which releases the air through 341 jets aimed at the hair</li>
+        </ul>
+        <div class="project-images tall">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/esb_dome_front.jpg" alt="Front view of the dome showing the ear cups, inner dome opening, and cooling ducts clamped to the outer dome" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Front view · ear cups and ducts feeding the dome</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <video src="images/esb_demo.mp4" poster="images/esb_demo_poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Demonstration of the prototype on a seated user with the cooling system running"></video>
+            <span class="label">Demo at the client handoff · cooling on</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 03 - THERMAL PROBLEM -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">03</span>
+          <div>
+            <div class="stage-eyebrow">Cooling · First Principles</div>
+            <h3 class="stage-title">Why the Hair Needs Active Cooling</h3>
+          </div>
+        </div>
+        <p>
+          The LED panels put out <strong>356 mW/cm²</strong>. Dark hair absorbs about <strong>90%</strong> of that, so over a 95th-percentile head the hair takes in roughly <strong>110 W</strong>. Hair has almost no thermal mass, and our transient model showed that without active cooling it passes <strong>60 °C within the first minute</strong> of a session.
+        </p>
+        <p>
+          We set the design limit at <strong>42.7 °C</strong>. Starting from normal skin temperature of 34 °C, that allows only one third of the 26 °C rise to 60 °C, a <strong>factor of safety of 3</strong> on the temperature rise.
+        </p>
+        <p>
+          <strong>Why impinging jets.</strong> Blowing air across the head from one side cools unevenly: the air heats up as it travels, so the far side gets warm air, and the boundary layer thickens along the way. Jets aimed straight at the hair avoid both problems. Each jet delivers fresh room-temperature air to the hair right under it, and the boundary layer is thinnest exactly where the jet lands. The double-walled dome acts as a <strong>plenum</strong>: air from the ducts slows down and spreads out between the walls, so the pressure is nearly the same everywhere and every hole makes about the same jet, no matter how far it is from a duct.
+        </p>
+      </div>
+
+      <!-- STAGE 04 - OPTIMIZER -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">04</span>
+          <div>
+            <div class="stage-eyebrow">Analysis · MATLAB</div>
+            <h3 class="stage-title">Sizing the Jet Array</h3>
+          </div>
+        </div>
+        <p>
+          A MATLAB optimizer swept every combination of <strong>hole diameter</strong> (3–8 mm in 0.25 mm steps), <strong>hole spacing</strong> (12–40 mm in 2 mm steps), and <strong>airflow</strong> (7.1–56.6 L/s in 0.47 L/s steps), <strong>33,390 candidate designs</strong> in all. For each one it estimated the heat transfer coefficient with the <strong>Martin correlation</strong> for impinging jet arrays, the temperature rise of the air, and the resulting hair temperature. To stay conservative it applied a <strong>20% knockdown</strong> on heat transfer and used the worst-case 16 mm stand-off. It threw out holes under 3 mm (not reliably printable), spacing over 8 diameters (leaves uncooled patches), and anything outside the correlation's valid range.
+        </p>
+        <p>
+          <strong>Picking the quietest design.</strong> Every design that passed got a noise score based on the standard fan sound-power relationship. The fan constant is the same for every design, so it drops out and the score is only used to rank designs against each other:
+        </p>
+        <div class="eq-block">
+          L<sub>W</sub> = K<sub>s</sub> + 10 log₁₀(Q) + 20 log₁₀(ΔP)<br>
+          L = 10 log₁₀(Q) + 20 log₁₀(ΔP) &nbsp;(K<sub>s</sub> dropped)<br>
+          N = A / (0.866 S²) &nbsp;&nbsp;&nbsp; v = Q / (N · πD²/4)<br>
+          ΔP = 1.25 · ρv² / (2 C<sub>d</sub>²), &nbsp; C<sub>d</sub> = 0.65
+        </div>
+        <p>
+          The optimizer counts how many holes fit on the cap at spacing S, finds the jet speed, and treats each hole as an orifice with 25% added for plenum and duct losses. Because pressure counts twice as much as airflow in the score, it favors moving enough air through larger, low-resistance holes rather than forcing it through small holes at high speed. The winner was <strong>341 holes at Ø4.5 mm</strong>, giving a mean jet speed of about <strong>11.9 m/s</strong> at a 12–16 mm stand-off from the head.
+        </p>
+      </div>
+
+      <!-- STAGE 05 - FANS & FAN BOX -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">05</span>
+          <div>
+            <div class="stage-eyebrow">Component Selection</div>
+            <h3 class="stage-title">Fan Selection &amp; Fan Box</h3>
+          </div>
+        </div>
+        <p>
+          With the cap's required airflow and pressure known, we plotted its <strong>system curve</strong> against real fan curves: San Ace 9BMC blowers (digitized from the catalog), Delta BFB1012EH blowers, quiet 127 mm blowers, and standard 120 mm axial fans. The quiet blowers and axial fans could not build enough pressure to push air through the holes. <strong>Four San Ace 9BMC12P2G001 blowers</strong> hit the target at <strong>62% speed</strong>, delivering about <strong>64.6 L/s at 186 Pa</strong> while running under half their maximum static pressure. That keeps them quieter and leaves headroom if longer hoses or tighter bends add loss.
+        </p>
+        <p>
+          The fan box holds the four blowers with their outlets pointed at the lid, where the five duct ports are. The ports are deliberately placed <strong>away from the blower outlets</strong>, so the box acts as a small plenum and shares the air evenly (about 12.9 L/s per duct) instead of one duct taking most of one blower's flow. To save time and cost, the box is an off-the-shelf plastic tote drilled for the fans and duct fittings.
+        </p>
+        <div class="project-images">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/esb_fanbox.jpg" alt="Fan box built from a clear plastic tote with blowers, power supply, and wiring" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Fan box · blowers and power supply</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/esb_sanace_blower.png" alt="San Ace 9BMC blower" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">San Ace 9BMC blower (×4) · manufacturer image</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 06 - JET CAP & DUCTS -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">06</span>
+          <div>
+            <div class="stage-eyebrow">CAD · Manufacturing</div>
+            <h3 class="stage-title">Double-Wall Jet Cap &amp; Ducts</h3>
+          </div>
+        </div>
+        <p>
+          The top panel is two printed shells nested together. The <strong>inner dome</strong> has a 3.2 mm wall and carries all 341 jet holes. The <strong>outer dome</strong> sits 32 mm above it and closes off the plenum. The two are held together with <strong>M3 hex standoffs</strong> that drop into printed 4.8 mm hex pockets so they can't spin while the screws go in, with every standoff hole kept at least 8.4 mm from the nearest edge.
+        </p>
+        <p>
+          <strong>Five duct stubs</strong> (Ø70 mm outside, Ø64 mm bore) feed the plenum: two at the front, two at the back, and one on the crown. Adding the crown duct helped the top of the cap, but CFD showed it was stealing air from the steep holes at the back. <strong>Dropping that duct 30 mm lower</strong> fixed most of the problem. Flexible foil ducting with hose clamps runs from the fan box to each stub.
+        </p>
+        <div class="project-images">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/esb_duct_ports.png" alt="CAD of the top dome showing the five duct ports and arm mounting plate" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Duct ports on the dome (CAD)</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/esb_dome_ducts.jpg" alt="Assembled dome with five foil ducts clamped to the duct ports" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Built dome with all five ducts attached</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 07 - FLOW CFD -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">07</span>
+          <div>
+            <div class="stage-eyebrow">Simulation · CFD</div>
+            <h3 class="stage-title">Flow Uniformity in ANSYS Fluent</h3>
+          </div>
+        </div>
+        <p>
+          To check that air actually reaches every hole evenly, we modeled the air itself in <strong>Ansys Fluent</strong>: the ducts, the plenum, all 341 jet holes, and the gap down to a simplified 95th-percentile head, inside a box of room air. The cap is symmetric left to right, so we modeled one half with a symmetry plane to stay under the Student cell limit. The <strong>poly-hexcore mesh</strong> used curvature-based sizing from 0.75 to 6 mm (about six cells across each hole) plus three boundary layers, for roughly <strong>870,000 cells</strong>. We ran it steady and incompressible with the <strong>SST k-ω</strong> model, set each duct inlet to the fans' operating point, and used a Python script to sample the jet velocity at the center of every hole. The target was every hole within <strong>±10% of the average</strong>.
+        </p>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/esb_cfd_velocity.png" alt="Ansys Fluent streamlines of air velocity through the ducts, plenum, and jets onto the head" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Air velocity streamlines across the head (Ansys Fluent)</span>
+          </div>
+        </div>
+        <p>
+          We went through three duct layouts. <strong>Model 1b</strong> used four ducts and got 319 of 345 sampled holes within ±10%, but the steep rear holes were starved, with the worst one 19% low. <strong>Model 1c</strong> added a crown duct, which evened out the top but pulled even more air from the rear row (worst hole 23% low). <strong>Model 1d</strong> lowered the crown duct by 30 mm and was the turning point: <strong>335 of 345 holes within ±10%</strong>, the spread tightened from 5.7% to <strong>4.8%</strong>, and the worst hole improved to 15% low.
+        </p>
+        <div class="project-images feature">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/esb_cfd_uniformity.png" alt="Per-hole flow deviation maps for duct layouts 1b, 1c, and 1d" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Per-hole flow vs. average for each duct layout · 1b → 1c → 1d</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 08 - HEAT TRANSFER CFD -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">08</span>
+          <div>
+            <div class="stage-eyebrow">Simulation · CFD</div>
+            <h3 class="stage-title">Heat Transfer Validation</h3>
+          </div>
+        </div>
+        <p>
+          The flow model showed the air was evenly split, but its mesh was too coarse at the head to predict heat transfer. So we built a finer model of <strong>one representative row of jets</strong>: a 161.5 mm strip from the crown to the edge of the cap covering eight jet rows, with symmetry planes on its sides so it behaves as if surrounded by identical rows. The mesh has about <strong>708,000 cells</strong> with a 10 µm first cell on the head (y+ ≈ 0.3). The head was held at a fixed temperature so the convective coefficient h could be measured against the 21 °C supply air.
+        </p>
+        <p>
+          Averaged over the head, the model gives <strong>h = 131 W/m²K against the 96 W/m²K required</strong>. That falls between our MATLAB design value (117) and the uncorrected Martin correlation (146), which backs up the hand calculation. h is highest at the crown and falls toward the edge, from 152 in the first row to 104 in the last, because air from earlier jets flows outward along the head and bends the later jets. <strong>Every row still clears 96 W/m²K</strong>, for predicted hair temperatures of <strong>35.6 °C to 41.3 °C</strong>, all under the 42.7 °C limit.
+        </p>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/esb_h_per_row.png" alt="Bar chart of average convective coefficient per jet row, all above the 96 W/m²K requirement" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Average h per jet row, crown → edge · 12 mm gap</span>
+          </div>
+        </div>
+        <p>
+          Within each row, h isn't uniform: thin streaks between jets, where neighboring jets meet and the air slows, dip below 96 W/m²K. Several things suggest the model is conservative there. It treats hair as a smooth solid, but real hair is porous, so jet air pushes into it and fibers sticking up into the flow get cooled directly, which helps most in exactly those slow streaks. The heat load also assumes all the LED energy is absorbed at the hair surface with none carried off by blood flow in the scalp, and the 42.7 °C target already has a factor of safety of 3 below 60 °C.
+        </p>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/esb_cfd_htc.png" alt="Ansys Fluent contour of surface heat transfer coefficient along one row of jets" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Surface heat transfer coefficient along one row of jets (Ansys Fluent)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 09 - HANDOFF & NEXT STEPS -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">09</span>
+          <div>
+            <div class="stage-eyebrow">Handoff</div>
+            <h3 class="stage-title">Deliverables &amp; Next Steps</h3>
+          </div>
+        </div>
+        <p>
+          The engagement closed with an in-person handoff: a <strong>working physical prototype</strong>, a live demonstration, a final presentation, and a documentation package with CAD, a bill of materials, assembly notes, and the analysis behind every decision. Along the way we sent weekly status briefs and held a formal <strong>design review</strong> with the client.
+        </p>
+        <p>
+          The CFD says the design should meet the cooling target, but that needs to be confirmed on hardware. The recommended test is to hold a printed section of the inner dome <strong>12 mm above a hair swatch on a heated head form</strong> at the design airflow and LED load, and measure hair temperature both directly under a hole and midway between holes. If the between-hole readings run hot, tighter hole spacing or a higher fan speed would fix it, and if more cooling is needed the supply air can be <strong>pre-chilled at the fan box intake</strong> with a chilled-water coil or thermoelectric cooler.
+        </p>
+      </div>
+
+      <!-- STAGE 10 - LEARNING -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">10</span>
+          <div>
+            <div class="stage-eyebrow">Reflection</div>
+            <h3 class="stage-title">What I Learned</h3>
+          </div>
+        </div>
+        <ul>
+          <li>Turning a vague requirement ("the hair needs cooling") into a <strong>numeric design limit</strong> and a design space a script can search</li>
+          <li>Using <strong>two levels of CFD</strong>, a coarse full-system flow model and a fine single-row heat transfer model, each answering the question the other can't</li>
+          <li>Being honest about where a model is weak, and planning the <strong>physical test</strong> that would settle it</li>
+          <li>Running a <strong>real client engagement</strong>: weekly updates, a design review, and re-scoping quickly when the client changed direction</li>
+        </ul>
+        <p>
+          <strong>Skills:</strong> Onshape · MATLAB · Ansys Fluent CFD · Jet-impingement heat transfer · Fan &amp; system curves · 3D printing · System integration · Client communication
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DETAIL: Mechanical Water Filtration System -->
+  <div class="detail-view" id="detail-filter">
+    <button class="back-btn" onclick="closeProject()" aria-label="Close project">or press esc <span class="x">✕</span></button>
+    <div class="dossier">
+
+      <!-- LEAD / OVERVIEW -->
+      <div class="detail-lead">
+        <div class="lead-eyebrow">Project File // FILTER-01 · ESB Technical Design · UC Berkeley</div>
+        <div class="lead-grid">
+          <div>
+            <h2 class="lead-title">Mechanical Emergency Water Filtration System</h2>
+            <p class="lead-sub">
+              A <strong>purely mechanical, human-powered water filtration system</strong> for disaster relief, designed to deliver <strong>10 L/min</strong> of clean water through a reusable <strong>0.2 µm ceramic barrier</strong>, drawing from ambient unpressurized water with <strong>no electricity</strong>. A self-priming pump feeds a ceramic bank, a <strong>pneumatic accumulator</strong> fires reverse-flow backwash pulses so the filters are reusable rather than disposable, and an <strong>elevated tank</strong> stores potential energy to keep water flowing after power input stops. I took it end to end: first-principles analysis, five MATLAB models, full CAD, FEA, and CFD.
+            </p>
+            <div class="spec-strip">
+              <div class="spec"><span>Clean Output</span><b>10 L/min</b></div>
+              <div class="spec"><span>Filtration</span><b>0.2 µm</b></div>
+              <div class="spec"><span>Peak Power</span><b>~95 W</b></div>
+              <div class="spec"><span>Membrane Area</span><b>~3 m²</b></div>
+              <div class="spec"><span>Coast-Down</span><b>~3 min</b></div>
+              <div class="spec"><span>Vessel FoS</span><b>~32×</b></div>
+            </div>
+          </div>
+          <div class="lead-media">
+            <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+              <img src="images/filter_cad_1.png" alt="Full CAD assembly of the mechanical water filtration system" onload="phHide(this)" onerror="imgHide(this)">
+              <span class="label">Full system CAD assembly</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 01 - PROBLEM -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">01</span>
+          <div>
+            <div class="stage-eyebrow">Requirements</div>
+            <h3 class="stage-title">Problem &amp; Constraints</h3>
+          </div>
+        </div>
+        <p>
+          The brief was a mechanical water filter for disaster zones, bound by six hard constraints: a <strong>reusable 0.2 µm filter</strong> with no disposable cartridges, <strong>at least 10 L/min</strong> of throughput, operation on <strong>ambient unpressurized water</strong>, <strong>purely mechanical</strong> operation with no electricity, <strong>semi-automatic</strong> behavior that keeps dispensing for 3–5 minutes after human power stops, and a <strong>power-input-agnostic drive shaft</strong> with one-way transmission so it couples to any rotating source.
+        </p>
+        <p>
+          On top of those I imposed my own criteria, portability, low maintenance, low cost, and ease of manufacture, and framed the design around two stated assumptions: trained relief operators are present and supervising, and chemical post-treatment follows storage. Those assumptions matter because they bound what the mechanical system has to do on its own.
+        </p>
+      </div>
+
+      <!-- STAGE 02 - CONCEPT & SCHEMATIC -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">02</span>
+          <div>
+            <div class="stage-eyebrow">Ideation · Architecture</div>
+            <h3 class="stage-title">Concept Development &amp; Final Schematic</h3>
+          </div>
+        </div>
+        <p>
+          I iterated through three architectures. The first concept ran a <strong>double-acting piston pump</strong> through a pre-filter and primary filter into a pneumatic accumulator, but the piston pump needed a linkage to convert rotary input into reciprocating motion. The second explored a <strong>rotary ceramic crossflow</strong> arrangement with an elevated tank, which is elegantly self-cleaning but demands motor-level rpm that blows the human-power budget.
+        </p>
+        <p>
+          The final architecture is <strong>dead-end filtration with accumulator backwash</strong>: a mesh strainer and pre-filter protect a five-element ceramic bank, a <strong>self-priming flexible-impeller pump</strong> drives the flow, a <strong>nitrogen-charged accumulator</strong> fires reverse pulses to lift the cake off the membrane, and an <strong>elevated tank</strong> provides gravity-fed coast-down. The schematic captures the valve logic, a main valve, a dirty-line drain, and an isolation valve, that switches the system between filtration and backwash modes.
+        </p>
+        <div class="project-images">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/filter_concept1.png" alt="Concept 1, double-acting piston pump architecture" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Concept 1 · piston pump architecture</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/filter_concept2.png" alt="Concept 2, rotary ceramic crossflow architecture" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Concept 2 · rotary crossflow</span>
+          </div>
+        </div>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/filter_schematic.png" alt="Final fluid schematic of the filtration system" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Final schematic · valve logic &amp; flow path</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 03 - POWER -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">03</span>
+          <div>
+            <div class="stage-eyebrow">Analysis · MATLAB</div>
+            <h3 class="stage-title">Power Delivery</h3>
+          </div>
+        </div>
+        <p>
+          I modeled the full pressure budget in MATLAB, summing the membrane Darcy resistance, the fouling cake, the pre-filter, pipe friction via <strong>Haaland and Darcy–Weisbach</strong>, and static lift, then divided hydraulic power by pump and drivetrain efficiencies to size the required human input. The worst case is the <strong>fill-and-dispense phase on fouled filters</strong>, where the pump must feed the 10 L/min output <em>and</em> top up the elevated tank at the same time.
+        </p>
+        <p>
+          Peak input lands at <strong>~95 W against a 200 W human budget</strong>, with steady dispensing near <strong>50 W</strong>, comfortably feasible for a person on a crank or bicycle drive. A sensitivity sweep identified the <strong>output flow regulator</strong> as the single biggest lever on required power, and the flexible-impeller pump's ~50% efficiency as the dominant loss in the chain.
+        </p>
+        <div class="project-images eq">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/filter_eq_power.png" alt="Power delivery governing equations" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Input power &amp; pressure budget</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 04 - FILTER SIZING -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">04</span>
+          <div>
+            <div class="stage-eyebrow">Analysis · MATLAB</div>
+            <h3 class="stage-title">Filter Sizing &amp; Backwash Interval</h3>
+          </div>
+        </div>
+        <p>
+          Membrane area follows directly from flow divided by flux. Holding the design flux at <strong>200 LMH</strong>, safely below the critical-flux fouling knee, gives roughly <strong>3 m²</strong> of 0.2 µm ceramic, about <strong>six Atech elements</strong>. Modeling cake growth through Darcy's law, where resistance accumulates as the product of specific cake resistance, feed solids, flux, and time, yields the backwash trigger.
+        </p>
+        <p>
+          The key result is that the interval scales as <strong>1/J²</strong>: halving the flux quadruples the run time between cleanings, so a slightly larger, gentler filter pays off far more than linearly. At the design point the system backwashes about every <strong>11 minutes</strong>, with the pre-filter's solids load as the dominant lever on run time. The cake parameters are literature-calibrated, so this interval is an estimate I would pin down with a bench test on real source water.
+        </p>
+        <div class="project-images eq">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/filter_eq_filter.png" alt="Filter sizing and backwash interval equations" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Area, Darcy ΔP &amp; backwash interval</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 05 - ACCUMULATOR -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">05</span>
+          <div>
+            <div class="stage-eyebrow">Analysis · MATLAB</div>
+            <h3 class="stage-title">Accumulator Backwash</h3>
+          </div>
+        </div>
+        <p>
+          The backwash pulse is driven by nitrogen compressed behind a bladder, modeled with <strong>Boyle's law</strong>. Applying a never-empty rule so the bladder never fully collapses, a 12 L accumulator delivers about <strong>3.5 L usable, roughly 30% of the shell</strong>, in a sharp <strong>~11 second pulse</strong>.
+        </p>
+        <p>
+          Because instantaneous flow is proportional to the available pressure, and that pressure decays as the gas expands, the pulse is not constant, it starts strong and tapers. Solving the coupled differential equation shows the discharge volume grows as <strong>√t</strong>, confirming the decaying shape. Pressure is never the limiting factor (~0.2 bar needed to reverse-flow and lift the cake versus 1.5–3 bar available), so usable volume and duration govern, and the strong initial burst is exactly what cracks the cake loose.
+        </p>
+        <div class="project-images eq">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/filter_eq_accumulator.png" alt="Accumulator backwash equations" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Boyle's-law discharge &amp; reverse ΔP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 06 - COAST-DOWN -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">06</span>
+          <div>
+            <div class="stage-eyebrow">Analysis · MATLAB</div>
+            <h3 class="stage-title">Gravity Coast-Down</h3>
+          </div>
+        </div>
+        <p>
+          To satisfy the semi-automatic requirement, the elevated tank dispenses by gravity once human power stops. I solved the <strong>draining-tank ODE</strong>, Torricelli outflow coupled to a mass balance, both numerically with <strong>RK4</strong> and in closed form, using the agreement between the two as a validation cross-check.
+        </p>
+        <p>
+          A <strong>3.6 mm orifice</strong> sustains about <strong>2 L/min for roughly 3 minutes</strong> from the 6 L tank, and flow drifts only <strong>~5%</strong> across the whole drain because the fixed 1.5 m static head dominates the changing water depth inside the tank. The result is a steady finishing trickle with zero moving parts and no control system, the requirement met by geometry alone.
+        </p>
+        <div class="project-images eq">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/filter_eq_tank.png" alt="Tank drainage ODE" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Torricelli drainage ODE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 07 - DRIVE / COUPLER -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">07</span>
+          <div>
+            <div class="stage-eyebrow">Drivetrain</div>
+            <h3 class="stage-title">Power-Agnostic Drive &amp; Coupler</h3>
+          </div>
+        </div>
+        <p>
+          The input interface is a <strong>clamp coupler paired with a one-way sprag clutch</strong>, so the device accepts any rotating power source and will not back-drive under idle input. A <strong>keyless chuck</strong> on the input stub lets a drill, crank, or bicycle drive clamp straight on, which is what makes the system genuinely power-input-agnostic.
+        </p>
+        <p>
+          From <strong>T = P/ω</strong>, the worst-case design torque is about <strong>9 N·m</strong> including a 3× service factor at the lowest input speed. Checking friction-grip capacity, a single standard <strong>M4 class-12.9 clamp screw</strong> holds with roughly <strong>4× margin</strong>, so torque capacity is never the binding constraint. The real design concerns are the friction coefficient dropping on a wet shaft and keeping water and grit out of the sprag clutch, which is why a keyed positive drive is the production refinement.
+        </p>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/filter_coupler_cad.png" alt="Sprag clutch coupler and keyless chuck input in CAD" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Sprag clutch coupler &amp; keyless chuck input</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 08 - CAD -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">08</span>
+          <div>
+            <div class="stage-eyebrow">CAD</div>
+            <h3 class="stage-title">Full System Assembly</h3>
+          </div>
+        </div>
+        <p>
+          The complete system was modeled in <strong>SolidWorks</strong> on a portable, caster-mounted frame. The assembly integrates the mesh strainer, self-priming pump on its saddle mount, inline pre-filter, the horizontal ceramic housing on cradle supports, the pneumatic accumulator, the elevated tank with its float valve, inline pressure gauge, flow regulators, and the full valve network that switches between filtration and backwash.
+        </p>
+        <p>
+          Packaging drove real decisions: the housing runs horizontally to keep the center of gravity low, the accumulator and tank sit high so gravity does the coast-down work for free, and the drive interface is placed at the frame edge so an external power source can couple to it without reaching into the machine.
+        </p>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/filter_cad_1.png" alt="System CAD assembly, isometric view" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Assembly · isometric</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/filter_cad_2.png" alt="System CAD assembly, side elevation" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Assembly · side elevation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 09 - PRESSURE VESSEL -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">09</span>
+          <div>
+            <div class="stage-eyebrow">Component Design</div>
+            <h3 class="stage-title">Ceramic Housing Pressure Vessel</h3>
+          </div>
+        </div>
+        <p>
+          The ceramic bank lives inside a custom <strong>6061-T6 aluminum pressure vessel</strong>, a 130 mm bore, 1.7 m long tube with bolted end caps, rated to the 3 bar relief set-point. Aluminum was chosen for the best strength-to-weight, roughly 7.7 kg versus about 20 kg for the same geometry in stainless, with hard anodizing for freshwater corrosion resistance. For saltwater deployment I would switch to 316 stainless and accept the weight penalty.
+        </p>
+        <p>
+          The five ceramic monoliths seat into bored pockets and seal with <strong>radial O-rings</strong>. That choice is deliberate: ceramic is brittle and cannot take a clamping load, so a radial seal is squeezed sideways by interference and energized further by system pressure, sealing with no axial force on the element. The elements are <strong>captured between two tube sheets</strong> rather than clamped, and the whole bundle lifts out as a serviceable cartridge, which is what makes the filter genuinely reusable.
+        </p>
+        <div class="project-images">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <div class="ph"><span class="glyph">◈</span>Pressure Vessel<small>images/filter_vessel1.png</small></div>
+            <img src="images/filter_vessel1.png" alt="Pressure vessel housing CAD" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Housing · external geometry</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <div class="ph"><span class="glyph">◈</span>Pressure Vessel<small>images/filter_vessel2.png</small></div>
+            <img src="images/filter_vessel2.png" alt="Pressure vessel housing with five ceramic element bores" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Housing · five-element bore pattern</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 10 - FEA -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">10</span>
+          <div>
+            <div class="stage-eyebrow">Simulation · FEA</div>
+            <h3 class="stage-title">Pressure Vessel FEA</h3>
+          </div>
+        </div>
+        <p>
+          I validated the housing in <strong>SolidWorks Simulation</strong> against a hand-calculated hoop-stress check, fixing the saddle supports and applying 3 bar internal pressure to the wetted surfaces. The uniform mid-body stress field matches thin-wall theory, which is the cross-check that confirms the model is set up correctly.
+        </p>
+        <p>
+          Peak <strong>von Mises stress is 8.49 MPa against a 275 MPa yield, a factor of safety near 32</strong>, so the vessel is loaded to roughly 3% of yield. As expected, the peak sits at a <strong>port stress concentration</strong> where material is removed for the penetration, with a milder discontinuity stress where the flat end cap restrains the cylinder. Maximum displacement is just <strong>0.014 mm</strong>. The honest caveat is that stress concentrations are mesh-sensitive, so a production design would get a mesh-refinement study and a port fillet, though with this much margin the conclusion holds either way.
+        </p>
+        <div class="project-images">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/filter_fea_vonmises.png" alt="Von Mises stress FEA of the pressure vessel" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Von Mises · peak 8.49 MPa · FoS ~32</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/filter_fea_displacement.png" alt="Displacement FEA of the pressure vessel" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Displacement · max 0.014 mm</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 11 - CFD -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">11</span>
+          <div>
+            <div class="stage-eyebrow">Simulation · CFD</div>
+            <h3 class="stage-title">Backwash Flow Distribution in ANSYS Fluent</h3>
+          </div>
+        </div>
+        <p>
+          A backwash pulse is only useful if it cleans <em>all five</em> elements, so I ran a steady, single-phase <strong>ANSYS Fluent</strong> study of the reverse flow through the inlet diffuser cone and the five channels. The fluid volume was extracted in SpaceClaim, meshed, and solved with a velocity inlet and pressure outlet, converged to tight residuals with the inlet velocity verified by surface integral.
+        </p>
+        <p>
+          The cross-sectional velocity contour revealed a <strong>flow maldistribution</strong>: the top channel carries roughly <strong>5× the velocity</strong> of the outer four, meaning the diffuser cone does not split the pulse evenly and some elements would be under-cleaned. That is a real flaw the analysis caught rather than a result that confirmed what I wanted. The near-term mitigation is firing <strong>2–3 pulses per backwash</strong>; the proper fix is a <strong>flow-distributor plate</strong> or a longer diffuser cone, which I would re-run in CFD to verify an even split.
+        </p>
+        <div class="project-images">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/filter_cfd_1.png" alt="CFD velocity contour showing channel flow maldistribution" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Velocity contour · maldistribution</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/filter_cfd_2.png" alt="CFD velocity contour, rescaled legend" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Channel velocity · rescaled legend</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 12 - BOM / MANUFACTURING -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">12</span>
+          <div>
+            <div class="stage-eyebrow">BOM · Manufacturing</div>
+            <h3 class="stage-title">Bill of Materials, Manufacturing &amp; Mass</h3>
+          </div>
+        </div>
+        <p>
+          The full system comes in at roughly <strong>62 kg</strong> and <strong>~$2,900</strong> in parts, built mostly from off-the-shelf components around three custom pieces: the ceramic housing, the cart frame, and the mounting brackets.
+        </p>
+        <p>
+          The housing is machined from <strong>6061-T6</strong> with bolted or tie-rod-clamped end caps, deliberately avoiding welds, since welding 6061 anneals the T6 temper and roughly halves yield strength in the heat-affected zone. The cart is <strong>bolt-together T-slot extrusion</strong>, requiring no welding or fabrication skill and staying reconfigurable through design iteration. Wetted lines are potable-rated plastic rather than metal, reinforced PVC on the suction side to resist collapse under vacuum and PEX on the pressure side, matched to the 3 bar ambient-temperature duty. The manufacturing strategy is quantity-driven: subtractive machining for a one-off, shifting to extrusion, casting, and stamping at production volume.
+        </p>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/filter_bom.png" alt="Bill of materials table with mass and cost" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Bill of materials · mass &amp; cost rollup</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 13 - FAILURE MODES / NEXT STEPS -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">13</span>
+          <div>
+            <div class="stage-eyebrow">Reflection</div>
+            <h3 class="stage-title">Failure Modes &amp; Next Steps</h3>
+          </div>
+        </div>
+        <p>
+          I built an FMEA around the highest-severity risks and paired each with a concrete validation test: <strong>bladder or pump-seal leakage</strong> causing cross-contamination, checked by a 24-hour pressure-decay hold and a dye trace; <strong>impeller wear</strong> dropping output below spec, checked by a 100-hour run on turbid water; <strong>fouling runaway</strong> that backwash cannot recover, checked by tracking peak ΔP across repeated cycles; and <strong>coupler slip on a wet shaft</strong>, checked by measuring slip torque wet versus dry.
+        </p>
+        <p>
+          With more time the priorities are clear. First, a <strong>bench test on real source water</strong> to replace the literature-estimated cake parameters with measured data, which is what turns the backwash interval from an estimate into a number. Second, a <strong>flow-distributor plate</strong> to resolve the CFD maldistribution so a single pulse cleans every element. Third, a <strong>differential-pressure gauge</strong> across the bank as a live clogging indicator, with the backwash trigger marked in red on the dial so a non-expert operator knows exactly when to act. Those three moves take a design that is sound on paper and make it proven in the field.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DETAIL: Formula SAE -->
+  <div class="detail-view" id="detail-fsae">
+    <button class="back-btn" onclick="closeProject()" aria-label="Close project">or press esc <span class="x">✕</span></button>
+    <div class="dossier">
+
+      <!-- LEAD / OVERVIEW -->
+      <div class="detail-lead">
+        <div class="lead-eyebrow">Project File // ATTIC-01 · Formula SAE · UC Berkeley</div>
+        <div class="lead-grid">
+          <div>
+            <h2 class="lead-title">Accumulator Attic Electrical Architecture</h2>
+            <p class="lead-sub">
+              The <strong>Accumulator Tractive System Container (ATSC)</strong>, the accumulator attic, is the high-voltage DC battery enclosure and power-distribution deck for a Formula SAE electric race car. It houses the vehicle's high-voltage (HV) and low-voltage (LV) distribution, safety systems, sensing electronics, and high-current interfaces. I helped design the enclosure and internal electrical architecture, fabricated the custom copper busbars, and built an instrumentation program that cross-checks four-point probe and thermocouple measurements against <strong>ANSYS thermal simulation</strong> to drive the busbar design.
+            </p>
+            <div class="spec-strip">
+              <div class="spec"><span>Role</span><b>HV/LV Distribution</b></div>
+              <div class="spec"><span>Analysis</span><b>First-Principles Thermal</b></div>
+              <div class="spec"><span>Busbars</span><b>Custom Copper</b></div>
+              <div class="spec"><span>Tolerancing</span><b>GD&amp;T Stack-ups</b></div>
+              <div class="spec"><span>Instrumentation</span><b>4-Point + Thermocouple</b></div>
+              <div class="spec"><span>Sim Cross-check</span><b>ANSYS Coupled-Field</b></div>
+            </div>
+          </div>
+          <div class="lead-media">
+            <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+              <img src="images/Attic.png" alt="Render of the accumulator enclosure architecture">
+              <span class="label">Enclosure architecture</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 01 - ARCHITECTURE / CAD -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">01</span>
+          <div>
+            <div class="stage-eyebrow">CAD · GD&amp;T</div>
+            <h3 class="stage-title">Enclosure Architecture &amp; Tolerancing</h3>
+          </div>
+        </div>
+        <p>
+          I helped develop the enclosure and internal electrical architecture of the <strong>high-voltage and low-voltage box</strong>, using <strong>GD&amp;T-driven tolerance stack-ups</strong> to integrate the safety systems, sensing electronics, and high-current interfaces while respecting tight packaging constraints and electrical isolation requirements. Working from first-principles <strong>Joule heating and thermal conduction analysis</strong>, I re-laid the internal component layout to shorten and simplify the high-current paths, <strong>reducing assembly mass</strong> and streamlining the high-voltage assembly workflow.
+        </p>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/attic.jpg" alt="Component layout of the accumulator" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Component layout</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 02 - BUSBAR FABRICATION -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">02</span>
+          <div>
+            <div class="stage-eyebrow">Manufacturing</div>
+            <h3 class="stage-title">Custom Busbar Fabrication</h3>
+          </div>
+        </div>
+        <p>
+          The high-current connections run on <strong>custom copper busbars</strong>. I fabricated the busbars and sheet-metal mounting components using <strong>FabLight laser cutting</strong> and <strong>DIWIRE CNC wire bending</strong> to hit precise conductor geometry and reliable, low-resistance joints. As I developed the layout, I traced the current paths and electrical interfaces and flagged the regions most likely to see elevated resistive (I²R) heating, backed by hand thermal calculations.
+        </p>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/IMG_8273.jpg" alt="Copper busbar and high-voltage assembly with contactors, fuse, and current sensor" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Busbar &amp; HV assembly</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 03 - ASSEMBLY & INTEGRATION -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">03</span>
+          <div>
+            <div class="stage-eyebrow">Build</div>
+            <h3 class="stage-title">Assembly &amp; Integration</h3>
+          </div>
+        </div>
+        <p>
+          With the geometry finalized, the HV and LV hardware, contactors, fusing, current sensing, and the wiring harness were integrated into the aluminum enclosure. This is the stage where the packaging and isolation decisions made in CAD get verified against real hardware, connectors, and cable routing.
+        </p>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/ATTIC_jpg.jpg" alt="Assembled accumulator attic with wiring harness" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Assembled attic (build)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 04 - FOUR-POINT PROBE -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">04</span>
+          <div>
+            <div class="stage-eyebrow">Instrumentation</div>
+            <h3 class="stage-title">Four-Point Probe Resistance</h3>
+          </div>
+        </div>
+        <p>
+          To ground the thermal work in real numbers, I measured the busbar and joint resistances directly with a <strong>four-point (Kelvin) milliohm meter</strong>. The four-point method drives a known current through one pair of leads and senses voltage across a separate pair, so it cancels out the lead and contact resistance and resolves the true milliohm-level resistance of the conductor and its joints. These measurements pinpoint where the resistive heating is actually generated and set the electrical baseline for the thermal predictions.
+        </p>
+        <div class="project-images feature">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/IMG_8823.jpeg" alt="Four-point probe milliohm measurement on a busbar" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Four-point probe resistance test</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 05 - THERMOCOUPLE RIG -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">05</span>
+          <div>
+            <div class="stage-eyebrow">Instrumentation</div>
+            <h3 class="stage-title">Arduino Thermocouple Thermal Rig</h3>
+          </div>
+        </div>
+        <p>
+          I built an <strong>Arduino-based measurement rig</strong> with a <strong>thermocouple sensor array</strong> to capture the busbars' real thermal behavior. A bench power supply drives representative current through the busbar network while the thermocouples log the temperature rise, and the telemetry is streamed out and visualized in <strong>Python and matplotlib</strong>. This produces a time-resolved temperature map of the conductors under load.
+        </p>
+        <div class="project-images feature">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/IMG_8762.jpeg" alt="Arduino thermocouple rig with bench power supply heating the busbars" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Arduino thermocouple heating rig</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 06 - ANSYS CFD CROSS-CHECK -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">06</span>
+          <div>
+            <div class="stage-eyebrow">Simulation · CFD</div>
+            <h3 class="stage-title">ANSYS Coupled-Field Thermal Cross-Check</h3>
+          </div>
+        </div>
+        <p>
+          In parallel with the physical testing, I ran <strong>ANSYS coupled-field thermal simulations</strong> on the busbars to cross-check the experimental results. The model couples the electrical and thermal fields: I apply the measured current and copper's resistivity so ANSYS computes the <strong>Joule (I²R) heat</strong> generated inside the conductor, then define <strong>convective and radiative boundary conditions</strong> to the surrounding enclosure air so the solver captures how that heat is carried away. After meshing the busbar and solving for the <strong>steady-state temperature field</strong>, the simulation predicts the peak conductor temperature and shows exactly where the hotspots land along the geometry.
+        </p>
+        <p>
+          Because the current load and resistivity come straight from the four-point probe data, the simulated temperatures can be compared directly against the thermocouple readings, so the ANSYS model and the physical rig validate each other rather than each standing on its own. That agreement is what lets me trust the simulation when exploring geometry changes that would be slow or expensive to test physically.
+        </p>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <div class="ph"><span class="glyph">◈</span>ANSYS CFD Result<small>images/busbarAnsys.png</small></div>
+            <img src="images/busbarAnsys.png" alt="ANSYS coupled-field thermal result for a busbar" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">ANSYS coupled-field thermal · busbar</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 07 - VALIDATION & STATUS -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">07</span>
+          <div>
+            <div class="stage-eyebrow">Results</div>
+            <h3 class="stage-title">Validation, Redesign &amp; Status</h3>
+          </div>
+        </div>
+        <p>
+          Comparing the measured thermocouple and four-point probe results against the ANSYS thermal simulation and the first-principles calculations, I validated the models and used them to propose new busbar geometries that redistribute current and mitigate the predicted hotspots. That closed loop of measure, simulate, cross-check, and redesign directly improves the reliability of the accumulator power distribution system. The attic and its electrical hardware are currently being assembled.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DETAIL: Battery Module & Polycarbonate Cell Plate -->
+  <div class="detail-view" id="detail-module">
+    <button class="back-btn" onclick="closeProject()" aria-label="Close project">or press esc <span class="x">✕</span></button>
+    <div class="dossier">
+
+      <!-- LEAD / OVERVIEW -->
+      <div class="detail-lead">
+        <div class="lead-eyebrow">Project File // MODULE-01 · Formula SAE · UC Berkeley</div>
+        <div class="lead-grid">
+          <div>
+            <h2 class="lead-title">Battery Module Design</h2>
+            <p class="lead-sub">
+              The accumulator that feeds the attic is built from <strong>ten identical battery modules</strong>, each a <strong>14s3p group of 42 Reliance RS50 21700 cells</strong>. I helped design the <strong>entire module</strong>: the clamshell structure, the copper current collectors, the cell holder and 3D-printed standoffs, the compression and isolation hardware, and the packaging that folds the voltage-sensing PCB, temperature-sensing board, and BMS into one serviceable brick. Along the way I selected the material for the <strong>polycarbonate insulating plate</strong>, sized its thickness from both electrical and mechanical first principles, and validated it with FEA.
+            </p>
+            <div class="spec-strip">
+              <div class="spec"><span>Module</span><b>14s3p · 42 cells</b></div>
+              <div class="spec"><span>Pack</span><b>140S3P · 420 cells</b></div>
+              <div class="spec"><span>Pack Voltage</span><b>~504 V nom.</b></div>
+              <div class="spec"><span>Plate</span><b>Polycarbonate</b></div>
+              <div class="spec"><span>Governing Load</span><b>20g vertical</b></div>
+              <div class="spec"><span>FEA Peak</span><b>20.1 MPa</b></div>
+            </div>
+          </div>
+          <div class="lead-media">
+            <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+              <img src="images/module_exploded_layers.png" alt="Labeled exploded view of every layer in the battery module" onload="phHide(this)" onerror="imgHide(this)">
+              <span class="label">Module stack-up</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 01 - ARCHITECTURE -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">01</span>
+          <div>
+            <div class="stage-eyebrow">CAD · Architecture</div>
+            <h3 class="stage-title">Module Stack-Up</h3>
+          </div>
+        </div>
+        <p>
+          I designed the module as a layered sandwich built around the cells. Two <strong>module clamshells</strong> form the outer structure and carry the copper <strong>current collectors</strong> that tie the 3P groups together and route current to the next module. Inside, the cells sit in a <strong>cell holder plate</strong> backed by the <strong>polycarbonate plate</strong>, with <strong>3D-printed standoffs</strong> setting the spacing. A <strong>temperature sensing board</strong> rides on one face and a <strong>voltage sensing PCB</strong> on the other, then an <strong>insulation cover</strong> closes the high-voltage side before the <strong>BMS</strong> board mounts on the outside.
+        </p>
+        <p>
+          Ten modules wire in series to form a <strong>140S3P pack of 420 cells</strong>, about <strong>504 V nominal (588 V at full charge)</strong> and roughly <strong>7.6 kWh</strong>. Because every module is identical, each design decision on the plate is multiplied by ten, which is why the plate's thickness, mass, and machinability got so much attention.
+        </p>
+        <div class="project-images">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/module_iso.png" alt="Assembled module with sensing board visible" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Assembled module · sensing side</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/module_side.png" alt="Side view of the module showing the current collector tabs" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Side view · current collector tabs</span>
+          </div>
+        </div>
+        <p>
+          <strong>Layer by layer.</strong> Each layer has a structural, electrical, or sensing job, and the stack had to close around 42 cells while keeping ~504 V isolated from the low-voltage boards.
+        </p>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <tr><th>Layer</th><th>What it does and how it's built</th></tr>
+            <tr><td>Module clamshells</td><td>3D-printed halves that enclose the stack and carry the current collectors</td></tr>
+            <tr><td>Current collectors</td><td>Copper; tie each 3P group together and route current to the next module</td></tr>
+            <tr><td>Temperature board</td><td>Thermistors under every cell, read through a hole in each counterbore; located by a dowel pin</td></tr>
+            <tr><td>Cell holder plate</td><td>Positions all 42 cells in the 14s3p pattern</td></tr>
+            <tr><td>Cells</td><td>Reliance RS50 21700s, seated on silicone thermal pads and bonded with thermally conductive adhesive</td></tr>
+            <tr><td>Standoffs &amp; supports</td><td>3D-printed; set the plate-to-plate spacing, with M4 and M5 screws into brass heat-set inserts</td></tr>
+            <tr><td>Polycarbonate plates</td><td>1/4 in CNC-machined; isolate the stack and carry the 40g and 20g crash loads</td></tr>
+            <tr><td>Voltage sensing PCB</td><td>Carries the copper busbars the cells are wirebonded to; located by a dowel pin</td></tr>
+            <tr><td>Insulation cover</td><td>6.25 mm printed cover over the wirebonds that closes the high-voltage side</td></tr>
+            <tr><td>BMS</td><td>Mounts on the outside of the stack for service access</td></tr>
+          </table>
+        </div>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/module_exploded_vertical.png" alt="Vertical exploded view showing clamshells, boards, plates, cells, standoffs and side supports" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Exploded view · top to bottom</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 02 - CELL RETENTION & INTEGRATION -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">02</span>
+          <div>
+            <div class="stage-eyebrow">CAD · Design Decisions</div>
+            <h3 class="stage-title">Holding, Connecting, and Sensing 42 Cells</h3>
+          </div>
+        </div>
+        <ul>
+          <li><strong>Cell retention:</strong> on the temperature-sensing side, each cell seats in a counterbore in the CNC-machined polycarbonate and is held with a thermally conductive adhesive. The plate on the voltage-sensing side uses through-holes, so the cells are never clamped axially and never end up in the screw load path.</li>
+          <li><strong>Thermal sensing path:</strong> every counterbore has a hole through its center. A silicone thermal pad sits at the bottom of the counterbore, the cell is bonded on top of it, and the pad presses against a thermistor on the temperature board below, so each cell’s temperature is read through a direct conductive path.</li>
+          <li><strong>Current path:</strong> copper busbars on the voltage-sensing PCB parallel each 3P group, and the cells are wirebonded to them through openings around each cell end. Ring-terminal tabs at the module edge carry current to the next module. Loop heights measured on built modules set the cover clearance.</li>
+          <li><strong>Sensing integration:</strong> the voltage sensing PCB and temperature board are each located by a dowel pin in the plate, so the pin sets their position and their screws only clamp. The BMS mounts outside the stack for service.</li>
+          <li><strong>Fastening and damping:</strong> nylon M4 screws pass through 4.5 mm clearance holes into brass heat-set inserts in the printed standoffs. Foam fills the designed clearance inside the clamshell to damp vibration.</li>
+        </ul>
+        <div class="project-images">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/module_vsense_busbars.png" alt="Voltage sensing PCB with copper busbars over the cells and ring-terminal tabs" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Voltage-sensing side · copper busbars and tabs</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/module_tsense_counterbores.png" alt="Temperature-sensing-side plate with counterbores and a center hole for each thermistor" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Temperature-sensing side · counterbores with thermistor holes</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/module_vsense_plate.png" alt="CAD of the polycarbonate plate on the voltage sensing side, with through-holes for 42 cells" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Voltage-sensing-side plate · through-holes for 42 cells</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 03 - MATERIAL SELECTION -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">03</span>
+          <div>
+            <div class="stage-eyebrow">Material Selection</div>
+            <h3 class="stage-title">Choosing the Insulating Plate Material</h3>
+          </div>
+        </div>
+        <p>
+          The plate has to do three jobs at once: insulate a ~504 V stack, hold 42 cells through crash loads, and pass the rulebook's flammability requirement. I compared four candidates, <strong>polycarbonate, Garolite FR-4, PEI, and Garolite G-10</strong>, across dielectric strength, yield strength, cost, hardness, flammability rating, stiffness, glass transition temperature, and density.
+        </p>
+        <p>
+          Polycarbonate won on the criteria that mattered most here. It has the <strong>highest dielectric strength of the group (16 kV/mm)</strong>, the <strong>lowest density (1.20 g/cm³)</strong>, which compounds across ten modules, and it meets the <strong>UL94-V0 requirement of rule F.1.18</strong>, which G-10 (UL94-HB) does not. Its lower hardness also makes the cell counterbores far easier to machine cleanly. PEI was stronger and more heat-resistant but cost two to four times as much, and the fiberglass laminates were heavier and harder on tooling. Polycarbonate's lower yield strength (62 MPa) was the trade-off, so the mechanical sizing that follows had to prove it was enough.
+        </p>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/polycarb_material_table.png" alt="Material comparison table for polycarbonate, FR-4, PEI, and G-10" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Material trade study</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 04 - ELECTRICAL SIZING -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">04</span>
+          <div>
+            <div class="stage-eyebrow">Hand Calcs · Electrical</div>
+            <h3 class="stage-title">Thickness Check: Breakdown &amp; Insulation Resistance</h3>
+          </div>
+        </div>
+        <p>
+          First I checked whether electrical requirements set a minimum thickness. For <strong>dielectric breakdown</strong>, the required thickness is t = FoS · V / E. Using a factor of safety of 2, the full 504 V pack voltage, and a conservative 15 kV/mm, that comes out to just <strong>0.08 mm</strong>.
+        </p>
+        <p>
+          Next was <strong>insulation resistance</strong>. The rulebook (EV.8.6.3 and IN.10.2.2) sets a floor of 500 Ω/V, so the insulation monitoring device trips at <strong>500 Ω/V × 504 V = 252 kΩ</strong>. The plate's resistance through its thickness is R = ρ · t / A; with polycarbonate's volume resistivity of about 10¹⁵ Ω·cm, a 0.64 cm plate, and 411 cm² of area, that is on the order of <strong>10¹² Ω</strong>, millions of times above the trip threshold. Both checks pass with huge margin, so the conclusion was clear: <strong>thickness is not set by the electrical properties</strong>, and the mechanical loads would govern.
+        </p>
+        <div class="eq-block">
+          t = FoS · V / E = 2 × 504 V / 15 kV/mm = 0.08 mm<br>
+          R_min = 500 Ω/V × 504 V = 252 kΩ<br>
+          R = ρ · t / A = 10¹⁵ Ω·cm × 0.64 cm / 411 cm² ≈ 10¹² Ω
+        </div>
+        <div class="project-images calcs">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/polycarb_calc_electrical.png" alt="Hand calculations for dielectric strength and insulation resistance" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Breakdown voltage &amp; insulation resistance</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 05 - MECHANICAL SIZING -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">05</span>
+          <div>
+            <div class="stage-eyebrow">Hand Calcs · Mechanical</div>
+            <h3 class="stage-title">Thickness Check: Crash Loads</h3>
+          </div>
+        </div>
+        <p>
+          The rulebook requires the module structure to protect the cells from <strong>40g longitudinal, 40g lateral, and 20g vertical</strong> accelerations. With 42 cells at about 70 g each, the cell mass is <strong>2.94 kg</strong>. Applying F = m·a and spreading it over the wall area gives <strong>1154 N (28.1 kPa)</strong> in the longitudinal and lateral cases and <strong>577 N (14.0 kPa)</strong> vertically.
+        </p>
+        <p>
+          The two load cases stress the plate differently. The 20g vertical case pushes the cells <strong>out of plane</strong>, so I modeled the plate as a <strong>simply supported plate on four edges</strong> using <strong>Roark's Formulas for Stress and Strain (Table 11.4)</strong>: σ<sub>max</sub> = βqb²/t², rearranged for t<sub>min</sub> against an allowable stress of 62 MPa / 1.5 = 41.3 MPa. The 40g cases load the plate <strong>in plane</strong>, where σ = F / (w·t).
+        </p>
+        <p>
+          The out-of-plane case governs. It needs a minimum of <strong>2.08 mm</strong> and sees about <strong>17.7 MPa</strong> at the design thickness, while the 40g in-plane case needs only <strong>0.15 mm</strong> and sees <strong>1.9 MPa</strong>. That 2.08 mm is actually conservative, since it stacks two safety margins: the rulebook crash accelerations themselves and the 1.5 factor of safety on top. On paper that would allow stepping down to a 1/8-inch plate, but I kept the thicker plate because a thinner one would not leave enough depth for the cells to seat in their <strong>counterbores</strong>. Sometimes the governing constraint is the manufacturing feature, not the stress.
+        </p>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <tr><th>Load case</th><th>Load (F = m·a)</th><th>Model</th><th>t min</th><th>Stress at 1/4 in</th></tr>
+            <tr><td>40g long. / lateral</td><td class="num">1154 N · 28.1 kPa</td><td>In plane, σ = F / (w·t)</td><td class="num">0.15 mm</td><td class="num">1.9 MPa</td></tr>
+            <tr><td>20g vertical</td><td class="num">577 N · 14.0 kPa</td><td>Out of plane, σ = βqb² / t²</td><td class="num">2.08 mm</td><td class="num">17.7 MPa</td></tr>
+          </table>
+        </div>
+        <div class="project-images calcs">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/polycarb_calc_mech1.png" alt="Load definition and plate stress formulas" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Load definition · Roark plate formulas</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/polycarb_calc_mech2.png" alt="20g and 40g load case thickness results" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">20g &amp; 40g load cases · t<sub>min</sub> 2.08 mm</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 06 - FEA -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">06</span>
+          <div>
+            <div class="stage-eyebrow">Simulation · FEA</div>
+            <h3 class="stage-title">Plate FEA Validation</h3>
+          </div>
+        </div>
+        <p>
+          To check the hand calcs, I ran a <strong>SolidWorks static study</strong> on the plate with the cell loads applied at every counterbore pocket and the edges restrained. Peak <strong>von Mises stress came out at about 20.1 MPa</strong> against polycarbonate's 62 MPa yield, a <strong>factor of safety of roughly 3</strong>.
+        </p>
+        <p>
+          That lands within about 14% of the <strong>17.7 MPa hand-calc prediction</strong>, and the difference makes sense: Roark's formula treats the plate as a solid sheet, while the FEA captures the <strong>stress concentrations around the counterbores</strong> where material is removed. Getting two independent methods to agree this closely is what gives me confidence the plate is sized correctly.
+        </p>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/polycarb_fea.png" alt="Von Mises stress FEA of the polycarbonate plate" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Von Mises · peak 20.1 MPa · FoS ~3</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 07 - FASTENER SIZING -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">07</span>
+          <div>
+            <div class="stage-eyebrow">Analysis · MATLAB</div>
+            <h3 class="stage-title">Fastener Sizing for Nylon Screws</h3>
+          </div>
+        </div>
+        <p>
+          We want to hold the module together with <strong>nylon slotted hex screws</strong>, which are non-conductive and light, while using as few fasteners as possible. Nylon is far weaker than steel, though, so I wrote a <strong>MATLAB sizing script</strong> to find how few screws we can get away with. The modules are not bolted to the pack casing; the casing walls hold them in place. That means the screws inside the module only carry load when a part's own inertia pulls it away from what it is attached to. The script focuses on the two groups that carry the most: the <strong>clamshell screws</strong> and the <strong>standoff and support screws</strong>.
+        </p>
+        <p>
+          For each group, the script adds up the mass of every part those screws hold and applies the three rulebook load cases with a 1.5 factor of safety: <strong>20g vertical</strong>, which puts the screws in tension, and <strong>40g longitudinal and 40g lateral</strong>, which put them in shear. It then checks every way a single screw can fail. In tension, it checks the <strong>screw breaking</strong>, the <strong>nylon threads stripping</strong>, the <strong>heat-set insert pulling out</strong> of the printed part, and the <strong>screw head pulling through</strong> the clamped plate. In shear, it checks the <strong>screw shearing</strong> and the <strong>hole bearing</strong> on the clamped part. The nylon's strength is knocked down for absorbed moisture and for cell operating temperature, and a load-share factor accounts for screws never splitting load perfectly evenly.
+        </p>
+        <p>
+          The chart below compares each failure mode's capacity against the actual load on one M4 screw. Tension modes are in dark blue, and shear modes are in teal. The red and magenta lines are the tension and shear load per screw, so the bar closest to its line is the weakest link. Screw shear sits right at its load line, while modes like head pull-through have huge margin.
+        </p>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/fastener_failure_modes.png" alt="Failure mode capacities compared to the load per screw for M4 nylon screws" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Failure-mode breakdown · M4 nylon</span>
+          </div>
+        </div>
+        <p>
+          Next, the script sweeps screw sizes from <strong>M3 to M8</strong> and counts from 1 to 16, then plots the <strong>margin of safety</strong> of the most heavily loaded screw for every joint and load case. Each line is one screw size, and the point where it crosses the red zero line is the minimum number of screws that size needs.
+        </p>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/fastener_ms_vs_count.png" alt="Margin of safety versus screw count for each joint and load case" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Margin of safety vs. screw count · every joint and load case</span>
+          </div>
+        </div>
+        <p>
+          Pulling those crossing points into one chart makes the main result clear: <strong>shear drives the count</strong>. With M4 screws, the clamshell joint needs about 4 screws for the 20g tension case but about 14 for the 40g shear cases. That points to the best way to cut fasteners: let <strong>geometric features such as pins, lips, or tongue-and-groove joints carry the shear</strong>, so the screws only need to clamp the parts together. That brings each joint down to roughly 3 to 4 screws, and the script has a switch to model exactly that.
+        </p>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/fastener_min_count.png" alt="Minimum screws required per screw size for each load case" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Minimum screws per size · shear cases govern</span>
+          </div>
+        </div>
+        <p>
+          Finally, I checked thread stripping by sweeping thread engagement length. A nylon M4 only needs about 3 mm of engagement before the screw body becomes the weak point, so the nylon threads will not strip out of an 8 mm brass insert. The real limit for larger screws in tension is the <strong>insert pulling out</strong> of the printed standoff, shown by the dashed line.
+        </p>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/fastener_thread_engagement.png" alt="Screw capacity versus thread engagement length for each failure mode" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Thread stripping vs. insert pull-out vs. engagement length</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 08 - TOLERANCE STACK-UPS -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">08</span>
+          <div>
+            <div class="stage-eyebrow">Hand Calcs · Tolerancing</div>
+            <h3 class="stage-title">Tolerance Stack-Ups: Wirebonds &amp; Fasteners</h3>
+          </div>
+        </div>
+        <p>
+          <strong>Wirebond clearance.</strong> The cells are wirebonded to the copper busbars on the voltage sensing PCB, and the 3D-printed <strong>vsense cover</strong> sits directly above the bond loops, so I checked that the cover can never crush a bond. The wirebonder's own precision (about ±2 µm) is not a useful number here, because bonds bend, spring back, and settle on their own after bonding. Instead I measured loop heights on our built modules: the tallest loop sits about <strong>3 mm above the copper</strong>, so I used <strong>2.8 ± 0.2 mm</strong>. The printed cover is <strong>6.25 ± 0.3 mm</strong> tall. The worst case pairs the tallest loop with the shortest cover, <strong>5.95 − 3.0 = 2.95 mm of clearance</strong>, so the cover cannot reach the bonds even when both parts land at their limits.
+        </p>
+        <div class="eq-block">
+          Worst case: (6.25 − 0.3) − (2.8 + 0.2) = 2.95 mm<br>
+          RSS: (6.25 − 2.8) − √(0.2² + 0.3²) = 3.45 − 0.36 = 3.09 mm
+        </div>
+        <p>
+          <strong>Fastener fit.</strong> I then ran a 2D positional stack-up on every screwed joint in the module, seven checks in all, to confirm each screw can pass through its clearance holes and reach its thread. Each check compares the RSS of the position errors in the joint against the <strong>slack</strong> the clearance holes give: (hole − screw) / 2 per hole. The error sources are CNC hole and tap position (0.05 mm), PCB fab hole position (0.05 to 0.075 mm), printed hole and insert position (0.10 mm), locating pin position and float, and <strong>tilt</strong>, where a slightly crooked insert or tap drifts the screw sideways by height · tan θ over everything it passes through.
+        </p>
+        <div class="eq-block">
+          slack per hole = (H − F) / 2 = (4.5 − 4.0) / 2 = 0.25 mm<br>
+          tilt drift = t · tan θ<br>
+          RSS = √(Σ eᵢ²) ≤ total slack
+        </div>
+        <ul>
+          <li><strong>Checks 1–2, plate ↔ standoff or side support ↔ plate:</strong> the M4 standoffs and M5 side supports thread into heat-set inserts and float between the two polycarbonate plates, so the room in both holes adds up to <strong>0.50 mm</strong> of slack. With 2° insert tilt across the 6.35 mm plate, RSS = <strong>0.35 mm &lt; 0.50 mm</strong>. Pass.</li>
+          <li><strong>Checks 3–7, parts screwed into tapped polycarbonate:</strong> the vsense board, vsense cover, BMS, temperature sensing board, and both clamshells screw into threads tapped into the plates. The plates cannot shift, so each hole only gets its own <strong>0.25 mm</strong> of slack. The pin-located vsense and tsense boards pass (RSS 0.17 mm), and the bottom clamshell passes at 0.22 mm.</li>
+          <li><strong>Where it fails:</strong> the <strong>vsense cover, BMS, and top clamshell holes</strong> exceed 0.25 mm. These parts sit on tall stacks (17 to 23 mm above the tap), so even a 1° tilt drifts the screw 0.30 to 0.40 mm, and the cover can also shift up to 0.25 mm because nothing locates it.</li>
+        </ul>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <tr><th>Check</th><th>Joint · hole checked</th><th>RSS (mm)</th><th>Slack (mm)</th><th>Result</th></tr>
+            <tr><td>1</td><td>Plate · M4 standoff · plate</td><td class="num">0.35</td><td class="num">0.50</td><td><span class="verdict pass">Pass</span></td></tr>
+            <tr><td>2</td><td>Plate · M5 side support · plate</td><td class="num">0.35</td><td class="num">0.50</td><td><span class="verdict pass">Pass</span></td></tr>
+            <tr><td>3, 6</td><td>Vsense and tsense PCB holes (pin-located)</td><td class="num">0.17</td><td class="num">0.25</td><td><span class="verdict pass">Pass</span></td></tr>
+            <tr><td>3, 4</td><td>Insulation cover hole (17.3 mm stack)</td><td class="num">0.30–0.40</td><td class="num">0.25</td><td><span class="verdict fail">Fail</span></td></tr>
+            <tr><td>4</td><td>BMS hole (18.9 mm stack)</td><td class="num">0.34</td><td class="num">0.25</td><td><span class="verdict fail">Fail</span></td></tr>
+            <tr><td>5</td><td>Top clamshell hole (22.8 mm stack)</td><td class="num">0.41</td><td class="num">0.25</td><td><span class="verdict fail">Fail</span></td></tr>
+            <tr><td>7</td><td>Bottom clamshell hole (10.85 mm stack)</td><td class="num">0.22</td><td class="num">0.25</td><td><span class="verdict pass">Pass</span></td></tr>
+          </table>
+        </div>
+        <p>
+          The stack-up's main lesson is that <strong>tilt dominates every joint</strong>, and it grows with the height of the stack. The short, pin-located joints have margin to spare, while the tall stacks on top of the module do not. Those three holes need to be opened up, or the cover and clamshell need their own locating features, before the next build. The tilt values are assumptions, so measuring them on installed parts comes next.
+        </p>
+        <div class="project-images calcs">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/module_wirebond_stackup.png" alt="Hand calculation of wirebond loop height versus vsense cover clearance" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Wirebond loop vs. vsense cover clearance</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/module_fastener_stackup_1.png" alt="Hand calculation of fastener stack-up checks 1 through 3" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Fastener stack-up · checks 1–3</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/module_fastener_stackup_2.png" alt="Hand calculation of fastener stack-up checks 4 through 6" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Fastener stack-up · checks 4–6</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/module_fastener_stackup_3.png" alt="Hand calculation of fastener stack-up check 7" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Fastener stack-up · check 7</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 09 - NEXT STEPS -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">09</span>
+          <div>
+            <div class="stage-eyebrow">Status</div>
+            <h3 class="stage-title">Next Steps</h3>
+          </div>
+        </div>
+        <p>
+          With the architecture, plate sizing, fastener method, and tolerance stack-ups in place, I am currently working on three things to take the module from analysis to a build-ready design. First, <strong>ANSYS simulation to validate airflow</strong> through the module, checking that the cooling air actually reaches the cells rather than slipping around them. Second, <strong>closing out the fastener stack-up</strong>: measuring insert and tap tilt on installed parts to replace the assumed values, then resizing the vsense cover, BMS, and top clamshell holes that failed. Third, <strong>finalizing the fastener count</strong> by pull-testing heat-set inserts in our printed material and adding shear features so the nylon screws only have to work in tension.
+        </p>
+      </div>
+
+      <!-- STAGE 10 - TEST PRINTS -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">10</span>
+          <div>
+            <div class="stage-eyebrow">Prototyping · Fit Check</div>
+            <h3 class="stage-title">Test Prints: Tolerance &amp; Alignment Testing</h3>
+          </div>
+        </div>
+        <p>
+          We are currently running <strong>test prints of the module</strong> for <strong>tolerance and alignment testing</strong>. Building the full stack, with the cells, polycarbonate plates, voltage sensing PCB, standoffs, and copper current collectors, lets us check the stack-up predictions on real parts: whether the screws pass through their clearance holes, whether the dowel pins locate the boards correctly, and whether the cells seat cleanly in their counterbores.
+        </p>
+        <div class="project-images tall">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/module_test_print_top.jpg" alt="Test print of the battery module from above, showing the voltage sensing PCB, busbars, and copper current collectors" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Test print · top view</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/module_test_print_side.jpg" alt="Side view of the test-printed module showing the cells between the polycarbonate plates and printed standoffs" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Test print · side view</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DETAIL: Custom Quadcopter -->
+  <div class="detail-view" id="detail-quad">
+    <button class="back-btn" onclick="closeProject()" aria-label="Close project">or press esc <span class="x">✕</span></button>
+    <div class="dossier">
+
+      <!-- LEAD / OVERVIEW -->
+      <div class="detail-lead">
+        <div class="lead-eyebrow">Project File // QUAD-01 · Personal Build</div>
+        <div class="lead-grid">
+          <div>
+            <h2 class="lead-title">Custom Quadcopter</h2>
+            <p class="lead-sub">
+              A fully custom quadcopter engineered from first principles, sizing the propulsion system by hand, validating the frame with FEA, designing a bespoke <strong>STM32 flight-controller PCB in KiCad</strong>, writing the flight firmware and a <strong>complementary-filter state estimator</strong> from scratch, and tuning the PID loops on a tethered rig until it flew. Every layer, from the airframe to the control loops, was designed rather than bought off the shelf.
+            </p>
+            <div class="spec-strip">
+              <div class="spec"><span>All-Up Mass</span><b>0.894 kg</b></div>
+              <div class="spec"><span>Thrust-to-Weight</span><b>3.58 : 1</b></div>
+              <div class="spec"><span>Hover Thrust / Motor</span><b>2.19 N</b></div>
+              <div class="spec"><span>MCU</span><b>STM32F405</b></div>
+              <div class="spec"><span>Flight Time</span><b>~12 min</b></div>
+              <div class="spec"><span>Tip Mach</span><b>0.31</b></div>
+            </div>
+          </div>
+          <div class="lead-media">
+            <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+              <img src="images/quad_final.jpeg" alt="Finished custom quadcopter">
+              <span class="label">Finished build</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 01, HAND CALCULATIONS -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">01</span>
+          <div>
+            <div class="stage-eyebrow">First Principles</div>
+            <h3 class="stage-title">Propulsion &amp; Power Hand Calculations</h3>
+          </div>
+        </div>
+        <p>
+          The whole design started on paper. I worked from the vehicle weight outward to prove, before buying a single part, that the motors, props, and battery could actually lift and sustain the aircraft.
+        </p>
+        <p>
+          <strong>Weight, disk area &amp; thrust budget.</strong> Starting from an all-up mass of <strong>0.894 kg</strong>, the weight is W = mg = <strong>8.77 N</strong>, which the four props must support. Each 10-inch prop sweeps a disk of A = πD²/4 = <strong>0.0507 m²</strong>. With each motor producing up to ~7.85 N, total thrust is 31.4 N, giving a <strong>thrust-to-weight ratio of 3.58</strong>, comfortably above the ~2:1 minimum for controllable flight. Splitting weight across four motors, each only needs <strong>2.19 N (~224 gf)</strong> to hover, out of ~800 gf available, so hover sits near 28% throttle, leaving plenty of headroom.
+        </p>
+        <p>
+          <strong>Momentum (actuator-disk) theory.</strong> Modeling each rotor as an actuator disk, I solved for the induced velocity vᵢ = √(T / 2ρA) = <strong>4.20 m/s</strong>, then the ideal induced power Pᵢdₑₐₗ = T·vᵢ. Dividing by a figure of merit (~0.65) converts that to real shaft power: about <strong>14.2 W per motor at hover</strong>, rising to <strong>~96 W per motor at full throttle</strong>.
+        </p>
+        <p>
+          <strong>Empirical thrust model &amp; RPM cross-check.</strong> To sanity-check the propulsion pairing, I used an empirical static-thrust model to back out the required <strong>~7930 RPM</strong> for the target thrust, then confirmed the motor's Kv·V no-load speed (12,600 RPM) put that at a healthy <strong>63% of no-load</strong>. A tip-speed and Mach check gave a tip velocity of 105 m/s, or <strong>Mach 0.31</strong>, safely subsonic, so no compressibility losses at the blade tips.
+        </p>
+        <p>
+          <strong>Power, current &amp; endurance.</strong> Converting shaft power through the motor efficiency gives ~120 W electrical per motor, or <strong>10.8 A</strong> each and <strong>~43 A total</strong> at full throttle. The 3S 2200 mAh pack's discharge rating clears that draw, and using 80% usable capacity against the hover current yields an estimated endurance of about <strong>12 minutes</strong>.
+        </p>
+        <div class="project-images calcs">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/quad_calc_weight.jpg" alt="Weight, disk area, and thrust budget calculations" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Weight · disk area · thrust budget</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/quad_calc_momentum.jpg" alt="Momentum actuator-disk theory calculations" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Momentum theory · induced power</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/quad_calc_thrust.jpg" alt="Empirical static thrust and RPM cross-check" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Static thrust · RPM · tip Mach</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/quad_calc_power.jpg" alt="Power, current draw, and endurance calculations" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Power · current · endurance</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 02, FEA -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">02</span>
+          <div>
+            <div class="stage-eyebrow">Structural</div>
+            <h3 class="stage-title">FEA Frame Validation</h3>
+          </div>
+        </div>
+        <p>
+          With the loads known, I validated the frame geometry in <strong>SolidWorks FEA</strong>, fixing the center plate and applying the motor thrust and landing loads out at the arm tips. The <strong>static stress plot</strong> showed a peak von Mises stress of about <strong>4.31 MPa</strong> against a material yield of <strong>~60 MPa</strong>, a factor of safety near <strong>14×</strong>, so the frame is nowhere close to yielding. The <strong>displacement plot</strong> showed the expected behavior: the arms deflect most at their tips (peak ~10.6 mm at the exaggerated load case) while the central hub stays rigid, confirming stiffness is concentrated where the electronics and battery sit.
+        </p>
+        <div class="project-images">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/quad_fea_stress.jpg" alt="Von Mises stress FEA of the drone frame" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Von Mises · peak 4.31 MPa</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/quad_fea_displacement.jpg" alt="Displacement FEA of the drone frame" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Displacement · arm-tip deflection</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 03, PCB DESIGN -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">03</span>
+          <div>
+            <div class="stage-eyebrow">Electronics</div>
+            <h3 class="stage-title">Flight-Controller PCB in KiCad</h3>
+          </div>
+        </div>
+        <p>
+          Rather than run an off-the-shelf autopilot, I designed my own flight controller in <strong>KiCad</strong>, a single board carrying every subsystem the aircraft needs. The <strong>schematic</strong> is organized into functional blocks:
+        </p>
+        <p>
+          At the center is an <strong>STM32F405 (Cortex-M4F) MCU</strong>, the brain, with a 16 MHz crystal, decoupling and VCAP capacitors, an SWD programming header, and BOOT0/reset circuitry. A <strong>buck-converter block</strong> steps the 3S LiPo (~11.1–12.6 V) down to regulated <strong>5 V and 3.3 V rails</strong> and drives a power LED. A <strong>battery screw terminal</strong> feeds the pack in, and a <strong>33k/10k voltage divider</strong> taps it into an ADC pin so the firmware can monitor pack voltage. Four <strong>ESC signal outputs</strong> (Motor 0–3) run on 3-pin headers with 33 Ω series resistors, wired so only a single ESC's BEC feeds the 5 V rail. An <strong>ELRS RC-receiver</strong> connects over UART (with TX/RX crossed). For sensing, an <strong>MPU-6050 IMU</strong> (3-axis gyro + accelerometer, with interrupt) and a <strong>BMP280 barometer</strong> sit on the I²C buses, the IMU for attitude, the barometer for altitude. A <strong>USB-micro port</strong> with a <strong>USBLC6 ESD-protection</strong> device handles programming and telemetry, and four mounting holes tie it to the frame.
+        </p>
+        <p>
+          The <strong>board layout</strong> places the STM32 and crystal centrally with tight decoupling, groups the ESC headers along one edge and the sensor headers on the I²C side, isolates the buck converter and its inductor in a corner, and keeps the mounting holes on the vehicle's bolt pattern. The <strong>populated board</strong> shows the final result: the STM32 reflowed in the center, the purple BMP280 barometer and blue MPU-6050 IMU on their headers, the screw terminal for battery power, and the pin headers broken out for the four ESCs and the receiver.
+        </p>
+        <div class="project-images pcb">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/quad_pcb_schematic.png" alt="KiCad flight controller schematic" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Schematic, functional blocks</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/quad_pcb_layout.png" alt="KiCad PCB board layout" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Board layout</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/quad_pcb_board.jpeg" alt="Populated flight controller board" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Populated board, STM32, IMU, barometer</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 04, FIRMWARE -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">04</span>
+          <div>
+            <div class="stage-eyebrow">Software</div>
+            <h3 class="stage-title">Flight Firmware From Scratch</h3>
+          </div>
+        </div>
+        <p>
+          With the board in hand, I wrote the flight firmware from the ground up on the STM32, no autopilot stack underneath it. At boot the firmware brings up the clocks, I²C, UART, timers, and ADC, then initializes and calibrates the <strong>IMU</strong> and <strong>barometer</strong>. The core is a <strong>fixed-rate control loop</strong> that runs every cycle: read the gyro/accelerometer and barometer, fuse them into an attitude and altitude estimate, read the pilot's stick commands from the ELRS receiver over UART, run the control laws, and write motor commands out to the four ESCs via timer-generated PWM. The same loop watches pack voltage through the divider and enforces failsafes, for example, cutting motors if the receiver link drops, so the aircraft fails safe rather than flying away.
+        </p>
+      </div>
+
+      <!-- STAGE 05, KALMAN FILTER -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">05</span>
+          <div>
+            <div class="stage-eyebrow">State Estimation</div>
+            <h3 class="stage-title">Complementary-Filter Sensor Fusion</h3>
+          </div>
+        </div>
+        <p>
+          A quadcopter can't be stabilized from raw sensors: the <strong>gyroscope</strong> is fast and smooth but drifts as its bias integrates over time, while the <strong>accelerometer</strong> gives an absolute gravity reference but is noisy and corrupted by the vehicle's own vibration and motion. I implemented a <strong>complementary filter</strong> (&alpha; = 0.98) to fuse them into one clean attitude estimate: it high-pass-filters the integrated gyro rates for the fast, short-term response and low-pass-filters the accelerometer's gravity vector to correct long-term drift, with the &alpha; weighting setting how much to trust each source. The result is a stable, low-latency estimate of pitch and roll (with the barometer folded in for altitude) that holds steady even under motor vibration, the foundation the control loops depend on.
+        </p>
+      </div>
+
+      <!-- STAGE 06, PID TUNING / TEST RIG -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">06</span>
+          <div>
+            <div class="stage-eyebrow">Controls · Bring-Up</div>
+            <h3 class="stage-title">PID Tuning on a Tethered Rig</h3>
+          </div>
+        </div>
+        <p>
+          With a trustworthy attitude estimate, the last step was closing the loop. The firmware runs <strong>PID controllers</strong> that turn the error between commanded and estimated attitude into per-motor corrections, the proportional term reacting to current error, the derivative term damping the rate of change, and the integral term trimming out steady-state offset. To tune the gains safely I built a <strong>tethered test rig</strong>, anchoring the drone to heavy dumbbells so it could spool up and react to inputs without flying away. Working <strong>axis by axis</strong>, I raised each proportional gain until the response was crisp but not oscillating, added derivative to damp overshoot, and trimmed integral to hold attitude, until the aircraft settled quickly and rejected disturbances cleanly.
+        </p>
+        <div class="project-images feature">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/quad_testrig.jpeg" alt="Quadcopter tethered to dumbbells for tuning" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Tethered tuning rig</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 07, FINALIZED DRONE -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">07</span>
+          <div>
+            <div class="stage-eyebrow">Flight Ready</div>
+            <h3 class="stage-title">Finalized Drone</h3>
+          </div>
+        </div>
+        <p>
+          The finished quadcopter brings every layer together, an FEA-validated frame, a custom STM32 flight-controller PCB, firmware and a complementary-filter estimator written from scratch, and hand-tuned PID loops, into a vehicle that hovers and maneuvers under its own control.
+        </p>
+        <div class="project-images stack">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/quad_final.jpeg" alt="Finalized custom quadcopter" onload="phHide(this)" onerror="imgHide(this)">
+            <span class="label">Completed quadcopter</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DETAIL: Wind Turbine -->
+  <div class="detail-view" id="detail-wind">
+    <button class="back-btn" onclick="closeProject()" aria-label="Close project">or press esc <span class="x">✕</span></button>
+    <div class="dossier">
+
+      <!-- LEAD / OVERVIEW -->
+      <div class="detail-lead">
+        <div class="lead-eyebrow">Project File // WIND-01 · ENGIN 26 · UC Berkeley</div>
+        <div class="lead-grid">
+          <div>
+            <h2 class="lead-title">Wind Turbine Design &amp; Testing</h2>
+            <p class="lead-sub">
+              A full-cycle mechanical engineering project, research, CAD, FEA, 3D printing, and physical testing, to design a small-scale horizontal-axis wind turbine that generates power in a <strong>25 mph</strong> laboratory wind. The final build pairs a three-blade <strong>NACA 4412</strong> rotor with a tapered lattice tower, and reached roughly <strong>58.9% aerodynamic efficiency</strong>, essentially at the theoretical Betz limit of 59%.
+            </p>
+            <div class="spec-strip">
+              <div class="spec"><span>Wind Speed</span><b>25 mph</b></div>
+              <div class="spec"><span>Peak Power</span><b>1.395 W</b></div>
+              <div class="spec"><span>Efficiency</span><b>58.9%</b></div>
+              <div class="spec"><span>Min Factor of Safety</span><b>4.613</b></div>
+              <div class="spec"><span>Tower Mass</span><b>215.5 g</b></div>
+              <div class="spec"><span>Rotor</span><b>3 × NACA 4412</b></div>
+            </div>
+          </div>
+          <div class="lead-media">
+            <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+              <img src="images/printedAssembled.png" alt="Final wind turbine with motor and blades mounted">
+              <span class="label">Final build, motor &amp; rotor mounted</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 01, BLADE / AERODYNAMICS -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">01</span>
+          <div>
+            <div class="stage-eyebrow">Aerodynamics</div>
+            <h3 class="stage-title">Blade &amp; Airfoil Design</h3>
+          </div>
+        </div>
+        <p>
+          The rotor was designed around four key parameters. The blade uses a <strong>NACA 4412 airfoil</strong>, chosen for its high lift-to-drag ratio at low wind speeds and a 12% thickness-to-chord ratio that also eases 3D printing. A <strong>three-blade</strong> layout balances smooth, low-vibration rotation against the added drag of more blades. Each blade runs a <strong>6° angle of attack</strong> and twists from <strong>20° at the root to 0° at the tip</strong>, holding the local angle of attack favorable along the span. Final blade length was 2.75 in from a 0.25 in hub offset.
+        </p>
+        <div class="project-images">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/airfoil_sketch.png" alt="NACA 4412 airfoil profile sketch">
+            <span class="label">NACA 4412 profile</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/rotor.png" alt="Three-blade rotor modeled in SolidWorks">
+            <span class="label">SolidWorks rotor model</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 02, TOWER / STRUCTURES -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">02</span>
+          <div>
+            <div class="stage-eyebrow">Structures</div>
+            <h3 class="stage-title">Tower Concept &amp; Selection</h3>
+          </div>
+        </div>
+        <p>
+          The tower carries the motor and rotor while staying light and stiff. After sketching several concepts, the team chose a <strong>tapered square-truss lattice</strong> with diagonal cross-bracing: triangulated members resist deformation far better than open rectangular frames, and the wide base lowers the center of gravity and resists overturning. Research comparing lattice and tubular towers drove the decision to use an <strong>open truss rather than a solid column</strong>.
+        </p>
+        <div class="project-images">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/tower_sketch.png" alt="Preliminary tower concept sketch">
+            <span class="label">Concept sketch</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/tower_section%20view.png" alt="Tower section-view study sketch">
+            <span class="label">Section study</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/final_tower_design.png" alt="Final selected tower design in SolidWorks">
+            <span class="label">Final tower CAD</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 03, CAD & ASSEMBLY -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">03</span>
+          <div>
+            <div class="stage-eyebrow">CAD Modeling</div>
+            <h3 class="stage-title">Assembly &amp; Mass Budget</h3>
+          </div>
+        </div>
+        <p>
+          The full turbine, tower, motor mount, and blades, was modeled and assembled in <strong>SolidWorks</strong>. The Mass Properties tool put the printed tower at <strong>14.12 in³</strong> of material and <strong>215.5 g</strong>, well under the 300 g limit, confirming the lattice was material-efficient before anything reached the printer.
+        </p>
+        <div class="project-images">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/3d_assembly.png" alt="3D assembly drawing of the wind turbine">
+            <span class="label">3D assembly</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/exploded_view.png" alt="Exploded view of the tower">
+            <span class="label">Exploded view</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/mass_properties.png" alt="SolidWorks mass properties readout">
+            <span class="label">Mass properties · 14.12 in³</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 04, STATIC FEA -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">04</span>
+          <div>
+            <div class="stage-eyebrow">Simulation</div>
+            <h3 class="stage-title">Static FEA Validation</h3>
+          </div>
+        </div>
+        <p>
+          To validate stiffness, the tower base was fixed and a <strong>1.5 N horizontal load</strong>, the estimated 25 mph fan load, was applied at the motor mount using ABS material properties. The results: a maximum <strong>von Mises stress of 2.555 MPa</strong>, a <strong>minimum factor of safety of 4.613</strong>, and a peak <strong>displacement of just 0.190 mm</strong>, all concentrated near the top mount where the load enters the frame.
+        </p>
+        <div class="project-images">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/von_mises.png" alt="Von Mises stress plot under 1.5 N load">
+            <span class="label">Von Mises · 2.555 MPa</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/FOS.png" alt="Factor of safety plot">
+            <span class="label">Factor of safety · 4.613</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/URES.png" alt="Total displacement plot">
+            <span class="label">Displacement · 0.190 mm</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 05, STIFFNESS SWEEP -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">05</span>
+          <div>
+            <div class="stage-eyebrow">Simulation</div>
+            <h3 class="stage-title">Load–Deflection Sweep</h3>
+          </div>
+        </div>
+        <p>
+          Sweeping the applied load from <strong>0.5 N to 6 N</strong> produced a near-perfectly linear load–deflection response (<strong>R² ≈ 0.99999998</strong>), confirming the tower stays elastic across the range. The slope gives a simulated tower stiffness of about <strong>7.91 N/mm</strong>.
+        </p>
+        <div class="project-images">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/Loads_displacement.png" alt="FEA load versus deflection plot">
+            <span class="label">FEA load vs deflection</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 06, FABRICATION -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">06</span>
+          <div>
+            <div class="stage-eyebrow">Manufacturing</div>
+            <h3 class="stage-title">3D Printing &amp; Build</h3>
+          </div>
+        </div>
+        <p>
+          The turbine was <strong>3D printed and assembled</strong>, with the motor mounted at the top of the tower holding the three-blade rotor. Final printed mass came in at <strong>215.5 g</strong>, leaving nearly 85 g of unused margin under the 300 g cap.
+        </p>
+        <div class="project-images">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/printedAssembled.png" alt="Printed and assembled turbine on the test stand">
+            <span class="label">Printed build on test stand</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 07, TEST SETUP -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">07</span>
+          <div>
+            <div class="stage-eyebrow">Testing</div>
+            <h3 class="stage-title">Experimental Setup</h3>
+          </div>
+        </div>
+        <p>
+          Two tests were run. For <strong>power generation</strong>, the turbine faced a 25 mph wind source with its output wired to a <strong>DC electronic load and digital power meter</strong>; the electrical load was stepped while voltage, current, power, and rotor speed were logged. For <strong>stiffness</strong>, weights were hung from a pulley to pull the tower laterally, measuring deflection against load.
+        </p>
+        <div class="project-images">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/powergeneration.png" alt="Wind turbine power-generation test setup">
+            <span class="label">Power-generation test rig</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 08, POWER RESULTS -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">08</span>
+          <div>
+            <div class="stage-eyebrow">Results</div>
+            <h3 class="stage-title">Power Generation</h3>
+          </div>
+        </div>
+        <p>
+          Across the load sweep, voltage fell as current rose, expected as heavier electrical load draws down a small generator. Power climbed to a peak of <strong>1.395 W at 595 mA, 1.93 V, and ~3684 rpm</strong>, then dropped off as the rotor was pulled past its maximum-power point.
+        </p>
+        <div class="project-images">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/Powervscurrent.png" alt="Power versus current plot">
+            <span class="label">Power vs current</span>
+          </div>
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/Voltagevscurrent.png" alt="Voltage versus current plot">
+            <span class="label">Voltage vs current</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 09, STIFFNESS RESULTS -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">09</span>
+          <div>
+            <div class="stage-eyebrow">Results</div>
+            <h3 class="stage-title">Measured Tower Stiffness</h3>
+          </div>
+        </div>
+        <p>
+          The physical pull test was linear over the tested range, giving a <strong>measured tower stiffness of 579.1 N/mm</strong>, stiff enough to keep the rotor aligned under wind load and minimize deflection during operation.
+        </p>
+        <div class="project-images">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/loadsvsdisplacement.png" alt="Measured tower load versus displacement">
+            <span class="label">Measured load vs displacement</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 10, EFFICIENCY -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">10</span>
+          <div>
+            <div class="stage-eyebrow">Analysis</div>
+            <h3 class="stage-title">Efficiency vs the Betz Limit</h3>
+          </div>
+        </div>
+        <p>
+          Efficiency compares experimental output to the theoretical wind power through the swept area. With <strong>P<sub>exp</sub> = 1.395 W</strong> against <strong>P<sub>theo</sub> ≈ 2.368 W</strong>, the turbine reached <strong>≈ 58.9%</strong>, essentially at the <strong>Betz limit of 59%</strong>, the theoretical ceiling for any wind turbine.
+        </p>
+        <div class="project-images">
+          <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+            <img src="images/efficiency.png" alt="Efficiency calculation">
+            <span class="label">Efficiency calculation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 11, CONCLUSIONS -->
+      <div class="stage">
+        <div class="stage-head">
+          <span class="stage-no">11</span>
+          <div>
+            <div class="stage-eyebrow">Reflection</div>
+            <h3 class="stage-title">Conclusions &amp; Next Steps</h3>
+          </div>
+        </div>
+        <p>
+          The turbine met every goal, research-driven design, CAD, FEA, printing, and testing in one working prototype. Clear next steps stand out: grow the blade radius (power scales with <strong>r²</strong>), match a fixed load resistor to the generator so it <strong>holds its peak</strong> instead of passing through it, thicken the lower bracing to use the remaining mass budget, and calibrate the FEA, the gap between the simulated <strong>7.91 N/mm</strong> and measured <strong>579.1 N/mm</strong> points to resin material properties and boundary conditions that need tuning.
+        </p>
+        <p style="margin-top:1.6rem;">
+          <a href="pdfs/report1_pdf.pdf" target="_blank" class="btn-link">View Full Project Report (PDF)</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DETAIL: Solar Charger -->
+  <div class="detail-view" id="detail-solar">
+    <button class="back-btn" onclick="closeProject()" aria-label="Close project">or press esc <span class="x">✕</span></button>
+    <div class="project-block">
+      <h3>Solar-Powered Portable Phone Charger</h3>
+      <p class="work-date"> September 2024 - May 2025 </p>
+      <div class="project-images">
+        <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+          <img src="images/piezoelectric_phone_case_1.png" alt="Solar Phone Charger CAD">
+        </div>
+        <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+          <img src="images/piezoelectric_phone_case_2.jpg" alt="Solar Phone Charger Prototype">
+        </div>
+      </div>
+     <p>
+    This project involved the mechanical design and prototyping of a <strong>foldable, solar-powered portable phone charging system</strong> intended to maximize charging efficiency while maintaining portability.
+  </p>
+  <p>
+    The enclosure was fully modeled in <strong>CAD</strong> and fabricated using <strong>additive manufacturing</strong>, with a <strong>five-fold mechanical layout</strong> designed to optimize solar exposure while securely housing a mobile device. <strong>Static finite element analysis (FEA)</strong> was conducted on the hinge mechanisms to evaluate stress distribution and confirm the hinges stay within material stress limits under deployment loads.
+  </p>
+  <p>
+    The system integrates <strong>ten miniature photovoltaic panels</strong> electrically configured in <strong>parallel</strong> to increase current output while maintaining a stable voltage. Each panel was rated for approximately <strong>0.6 W at 2 V</strong> under direct sunlight, yielding a <strong>total theoretical output of up to 6 W</strong>. A <strong>voltage regulation module</strong> was incorporated to ensure consistent and safe power delivery despite fluctuations in solar input.
+  </p>
+      <p style="margin-top:1rem;">
+    <a href="pdfs/Solar%20Power%20Bank%20Project%20Portfolio.pdf"
+       target="_blank"
+       class="inline-link">
+    </a>
+  </p>
+    </div>
+  </div>
+
+  <!-- DETAIL: Sodium Bicarbonate Dispenser -->
+  <div class="detail-view" id="detail-dispenser">
+    <button class="back-btn" onclick="closeProject()" aria-label="Close project">or press esc <span class="x">✕</span></button>
+    <div class="project-block">
+      <h3>Raspberry Pi Sodium Bicarbonate Dispenser</h3>
+      <p class="work-date"> February 2024 - April 2024 </p>
+      <div class="project-images">
+        <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+          <img src="images/sodium_bicarbonate_dispenser_1.jpg" alt="Sodium Bicarbonate Dispenser CAD">
+        </div>
+        <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+          <img src="images/sodium_bicarbonate_dispenser_2.jpg" alt="Sodium Bicarbonate Dispenser System">
+        </div>
+      </div>
+      <p>
+       This project was inspired by my work at the Institute of Marine and Environmental Technology (IMET), where I helped deliver sodium bicarbonate to aquatic tanks to maintain stable pH. It grew into the design and implementation of an <strong>automated chemical dosing system</strong> intended to regulate and stabilize pH levels in aquatic tank environments.
+      </p>
+      <p>
+       A <strong>Raspberry Pi</strong> served as the central embedded controller, interfaced via a breadboard with discrete electrical components including a control switch, LED status indicators, and a <strong>DC pump powered by a 12 V battery supply</strong>.
+      </p>
+      <p>
+       <strong>Custom Python scripts</strong> were developed to manage system logic and control pump actuation, enabling consistent and repeatable sodium bicarbonate delivery, while LED indicators provided real-time visual feedback on system status to improve operational reliability. At the core of the software is a <strong>dosing calculator</strong> I helped develop from <strong>first-principles acid–base chemistry</strong>, which computes the required sodium bicarbonate dose from critical water parameters, current pH, target pH, tank volume, tank alkalinity, and temperature.
+      </p>
+      <p>
+       The completed system was pitched to IMET as a prototype to automate their pH stabilization process.
+      </p>
+      <div style="margin-top:1.6rem; max-width:900px;">
+        <a href="https://www.youtube.com/watch?v=t889_P_oynA" target="_blank" class="btn-link">▶ Watch System Demonstration on YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETAIL: CAL -->
+  <div class="detail-view" id="detail-cal">
+    <button class="back-btn" onclick="closeProject()" aria-label="Close project">or press esc <span class="x">✕</span></button>
+    <div class="project-block">
+      <h3>Design for Emerging and Nanoscale Manufacturing, UC Berkeley</h3>
+      <p class="work-date"> February 2026 - Present </p>
+      <div class="project-images">
+        <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+          <img src="images/woo_1.jpg" alt="Research Image 1">
+        </div>
+        <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+          <img src="images/woo_2.jpg" alt="Research Image 2">
+        </div>
+      </div>
+      <p>
+        This research focuses on <strong>Computed Axial Lithography (CAL)</strong>, a volumetric additive manufacturing technique that fabricates three-dimensional objects by tomographically synthesizing light within a rotating volume of photopolymer precursor solution. Unlike conventional layer-by-layer 3D printing methods, CAL generates an entire object simultaneously by projecting dynamically computed light patterns into the rotating resin volume. When the integrated light dose within the resin reaches a polymerization threshold, the desired geometry solidifies throughout the volume at once, enabling extremely rapid fabrication of complex structures.
+      </p>
+      <p>
+        My work in the Design for Emerging and Nanoscale Manufacturing research group centers on the <strong>mechanical design of the CAL printing hardware</strong>, the motion system that spins and positions the resin volume during a print. Working in <strong>SolidWorks</strong>, I designed a <strong>lead-screw and actuator–driven mechanism</strong> that rotates the resin vial while simultaneously translating it along the <strong>z-axis</strong>. This coordinated rotation and vertical travel is what volumetric tomographic printing depends on: the vial must spin smoothly and repeatably while the projected light patterns are synchronized to its angular position, so the mechanical design has to hold precise, low-runout motion across the full travel range.
+      </p>
+      <p>
+        To keep the print accurate, I also developed an <strong>alignment feedback system</strong> that pairs <strong>camera-based imaging</strong> with a <strong>motorized stage</strong>. The camera images the vial and its position in real time, and the motorized stage makes closed-loop corrections to keep the vial precisely aligned to the projection axis. This registration between the optical system and the rotating resin volume is critical to print fidelity, and closing that loop in hardware directly improves the geometric accuracy of the fabricated parts.
+      </p>
+      <p>
+        Alongside the hardware, I contribute to the <strong>data and machine-learning side</strong> of the workflow, building a data pipeline for the volumetric printing experiments and training <strong>neural network models</strong> for the tomographic <strong>inverse problem</strong>, computing the light-dose projections needed to polymerize a target geometry within the rotating resin volume.
+      </p>
+    </div>
+  </div>
+
+  <!-- DETAIL: DIC -->
+  <div class="detail-view" id="detail-dic">
+    <button class="back-btn" onclick="closeProject()" aria-label="Close project">or press esc <span class="x">✕</span></button>
+    <div class="project-block">
+      <h3>Computational Mechanics Research Group, University of Maryland, Baltimore County</h3>
+      <p class="work-date"> June 2024 - August 2025 </p>
+      <div class="project-images">
+        <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+          <img src="images/dic4.png" alt="Research Image 3">
+        </div>
+        <div class="shot"><span class="tick tl"></span><span class="tick br"></span>
+          <img src="images/ye_2.jpg" alt="Research Image 4">
+        </div>
+      </div>
+      <p>
+        This research focused on accelerating <strong>digital image correlation (DIC)</strong>, a widely used experimental mechanics technique for measuring full-field displacement and strain in deforming materials. DIC typically works by comparing images of a speckle pattern applied to a specimen before and after deformation and computing the displacement of the speckle features between the two images. While highly accurate, traditional DIC algorithms are computationally intensive and can require several hours to process large datasets.
+      </p>
+      <p>
+        To address this limitation, I developed a <strong>convolutional neural network (CNN)</strong> capable of predicting full-field displacement maps directly from paired speckle images representing the undeformed and deformed states of a material. The model was trained on a large dataset of synthetically generated speckle images with known displacement fields. These datasets were generated and curated in <strong>MATLAB</strong>, producing <strong>more than 10,000 training image pairs</strong> with controlled deformation patterns.
+      </p>
+      <p>
+        Preliminary testing suggests that the neural network can reproduce displacement fields with high fidelity while <strong>reducing computation time by approximately 98 percent</strong>, decreasing processing time from roughly <strong>six hours to around six minutes</strong> for comparable analyses. The model is currently undergoing further validation by researchers in the Computational Mechanics Research Group to evaluate its performance across a broader range of deformation conditions and experimental datasets.
+      </p>
+    </div>
+  </div>
+
+</section>
+
+
+
+<footer>
+  <div>© 2026 Ayush Ghosh</div>
+</footer>
+<button id="toTop" onclick="toTop()">↑ Back to Top</button>
+
+<script>
+  function showSection(id, btn) {
+    closeProject();
+    document.querySelectorAll('section').forEach(sec => sec.classList.toggle('active', sec.id === id));
+    document.querySelectorAll('.navlinks button').forEach(b => b.classList.toggle('active', b.dataset.target === id));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* category filter */
+  document.querySelectorAll('.filters button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.filters button').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.project-card').forEach(card => {
+        const cats = (card.dataset.cat || '').split(' ');
+        card.classList.toggle('hidden', f !== 'all' && !cats.includes(f));
+      });
+    });
+  });
+
+  /* project overlay */
+  let current = null;
+  function openProject(id) {
+    const detail = document.getElementById('detail-' + id);
+    if (!detail) return;
+    closeProject();
+    detail.classList.add('open');
+    detail.scrollTop = 0;
+    document.body.classList.add('modal-open');
+    current = detail;
+    detail.querySelector('.back-btn').focus({ preventScroll: true });
+    updateTop();
+  }
+  function closeProject() {
+    if (current) current.classList.remove('open');
+    document.querySelectorAll('.detail-view.open').forEach(d => d.classList.remove('open'));
+    document.body.classList.remove('modal-open');
+    current = null;
+    updateTop();
+  }
+  document.querySelectorAll('.detail-view').forEach(d => {
+    d.addEventListener('click', e => { if (e.target === d) closeProject(); });
+    d.addEventListener('scroll', updateTop);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeProject(); });
+  function cardKey(e, id) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProject(id); }
+  }
+
+  /* back to top */
+  const topBtn = document.getElementById('toTop');
+  function updateTop() {
+    const y = current ? current.scrollTop : window.scrollY;
+    topBtn.classList.toggle('show', y > 500);
+  }
+  function toTop() {
+    (current || window).scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  window.addEventListener('scroll', updateTop);
+
+  /* image helpers */
+  function phHide(img){ var ph = img.parentElement.querySelector('.ph'); if(ph) ph.style.display='none'; }
+  function imgHide(img){ img.style.display='none'; }
+
+  /* image-count badges (cards can override with data-badge) */
+  document.querySelectorAll('.project-card').forEach(card => {
+    const detail = document.getElementById('detail-' + card.dataset.project);
+    const badge = card.querySelector('.thumb-badge');
+    if (!badge) return;
+    if (card.dataset.badge) { badge.textContent = card.dataset.badge; return; }
+    if (detail) {
+      const n = detail.querySelectorAll('.project-images img, .lead-media img').length;
+      const v = detail.querySelectorAll('.project-images video').length;
+      badge.textContent = n + (n === 1 ? ' image' : ' images') + (v ? ' · ' + v + (v === 1 ? ' video' : ' videos') : '');
+    }
+  });
+</script>
+</body>
+</html>
